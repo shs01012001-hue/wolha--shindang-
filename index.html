@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>월하선녀 신당 · 1,900원 사주·타로</title>
+<title>월하선녀 신당 · 1,900원 사주·타로·궁합</title>
 <style>
   :root {
     --ink: #07080e;
@@ -95,7 +95,7 @@
 
   .tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
     background: rgba(19,16,26,0.9);
     padding: 5px;
@@ -107,13 +107,15 @@
     border: none;
     background: transparent;
     color: var(--muted);
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
-    padding: 13px 8px;
+    padding: 13px 4px;
     border-radius: 7px;
     cursor: pointer;
     font-family: Hahmlet, Pretendard, serif;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
+    white-space: nowrap;
+    min-width: 0;
     transition: all 0.2s;
   }
   .tab-btn.active {
@@ -544,6 +546,100 @@
   .checklist .ck b { color: var(--gold); font-size: 13.5px; font-weight: 800; min-width: 16px; padding-top: 4px; }
   .mreal { color: #cfc3ae; font-size: 15.5px; line-height: 1.7; }
 
+
+  /* ---------- 궁합 ---------- */
+  .person-head {
+    font-family: Hahmlet, serif;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--gold-lt);
+    margin: 4px 0 11px;
+    padding-left: 10px;
+    border-left: 3px solid var(--gold);
+    line-height: 1.45;
+  }
+  .person-head.second { margin-top: 22px; }
+  .score-wrap {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(6,6,10,0.66);
+    border: 1px solid rgba(211,172,95,0.4);
+    border-radius: 4px;
+    padding: 14px 13px;
+    margin-bottom: 15px;
+    box-shadow: inset 0 0 0 3px rgba(6,6,10,0.5), inset 0 0 0 4px rgba(211,172,95,0.16);
+  }
+  .score-ring {
+    flex: 0 0 96px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-ring-in {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: #12101a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+    box-shadow: inset 0 0 0 1px rgba(211,172,95,0.3);
+  }
+  .score-ring-in b { font-family: Hahmlet, serif; font-size: 30px; color: var(--gold-lt); }
+  .score-ring-in span { font-size: 12.5px; color: #b6a992; margin-top: 3px; }
+  .score-side { flex: 1 1 auto; min-width: 0; }
+  .score-grade {
+    font-family: Hahmlet, serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff3d8;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .score-line { font-size: 16px; color: #ece4d6; line-height: 1.7; }
+
+  .cmp-table {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 8px;
+    background: rgba(6,6,10,0.6);
+    border: 1px solid rgba(211,172,95,0.28);
+    border-radius: 4px;
+    padding: 9px 11px;
+    margin: 4px 0 14px;
+  }
+  .cmp-table > div {
+    min-width: 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    padding: 7px 0;
+    border-bottom: 1px dotted rgba(211,172,95,0.16);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .cmp-table > div:nth-last-child(-n+3) { border-bottom: none; }
+  .cmp-table .ct-h { font-weight: 800; color: var(--gold-lt); text-align: center; }
+  .cmp-table .ct-k { color: #b6a992; font-weight: 600; }
+  .cmp-table .ct-v { color: #fbf3e3; font-weight: 700; text-align: right; }
+  .cmp-table .ct-v.ct-left { text-align: left; }
+  .mtable td.mnote { font-size: 14.5px; color: #cfc3ae; line-height: 1.65; }
+
+  @media (max-width: 359px) {
+    .tabs { gap: 4px; padding: 4px; }
+    .tab-btn { font-size: 12px; padding: 13px 1px; letter-spacing: 0; }
+    .cmp-table { grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); padding: 9px 8px; gap: 0 5px; }
+    .cmp-table > div { font-size: 13.5px; }
+    .score-ring { flex-basis: 88px; width: 88px; height: 88px; }
+    .score-ring-in { width: 71px; height: 71px; }
+    .score-ring-in b { font-size: 27px; }
+  }
+
   @media (min-width: 620px) {
     body { padding-left: 22px; padding-right: 22px; }
     .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -561,9 +657,9 @@
          onerror="this.onerror=null;this.src='shrine-hero-poster.jpg';">
     <div class="hero-shade"></div>
     <div class="hero-txt">
-      <div class="badge">신내림 월하선녀 · 1:1 신점 점괘</div>
+      <div class="badge">신내림 월하선녀 · 사주·타로·궁합 신점</div>
       <h1>월하선녀 신당</h1>
-      <p class="sub">촛불 하나 켜 두었으니, 네 팔자를 한번 들여다보겠네</p>
+      <p class="sub">촛불 하나 켜 두었으니, 네 팔자와 두 사람의 인연을 한번 들여다보겠네</p>
     </div>
   </div>
 
@@ -572,6 +668,7 @@
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('saju')">🌙 사주 신점</button>
     <button class="tab-btn" onclick="switchTab('tarot')">🃏 타로 점괘</button>
+    <button class="tab-btn" onclick="switchTab('compat')">💞 궁합 보기</button>
   </div>
 
   <!-- SAJU PANEL -->
@@ -714,6 +811,121 @@
       <div id="tarot-full" class="hidden"></div>
     </div>
   </section>
+
+  <!-- COMPAT PANEL -->
+  <section id="panel-compat" class="panel">
+    <div class="box">
+      <div class="box-title">💞 두 사람의 생년월일을 적는 자리</div>
+      <div class="topic-pills" id="compat-rel-pills">
+        <button type="button" class="pill on" onclick="setCompatRel(this,'lover')">💕 연인·썸</button>
+        <button type="button" class="pill" onclick="setCompatRel(this,'boss')">💼 직장 상사·동료</button>
+        <button type="button" class="pill" onclick="setCompatRel(this,'family')">🏠 부모·가족</button>
+        <button type="button" class="pill" onclick="setCompatRel(this,'friend')">🤝 친구·동업자</button>
+      </div>
+      <div class="hint" style="margin-bottom:13px;">누구와의 궁합을 볼지 먼저 고르면, 그 관계에 맞춰 풀이가 달라지네.</div>
+
+      <div class="person-head">첫째 · 내 쪽</div>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="c-a-name">내 이름 (또는 닉네임)</label>
+          <input id="c-a-name" type="text" placeholder="예: 김지민" autocomplete="off" value="">
+        </div>
+        <div class="field">
+          <label for="c-a-date">내 생년월일 (양력)</label>
+          <input id="c-a-date" type="text" inputmode="numeric" pattern="[0-9]*"
+                 placeholder="예: 19911121" autocomplete="bday" value=""
+                 oninput="onCompatBirth('a')" onblur="onCompatBirthBlur('a')">
+          <div class="hint">숫자만 적으면 되네 · 1991년 11월 21일이면 19911121</div>
+          <div id="c-a-date-msg" class="field-msg"></div>
+        </div>
+        <div class="field">
+          <label for="c-a-hour">내 태어난 시간</label>
+          <select id="c-a-hour">
+            <option value="-1" selected>모름</option>
+            <option value="0">자시 (23:30~01:29)</option>
+            <option value="2">축시 (01:30~03:29)</option>
+            <option value="4">인시 (03:30~05:29)</option>
+            <option value="6">묘시 (05:30~07:29)</option>
+            <option value="8">진시 (07:30~09:29)</option>
+            <option value="10">사시 (09:30~11:29)</option>
+            <option value="12">오시 (11:30~13:29)</option>
+            <option value="14">미시 (13:30~15:29)</option>
+            <option value="16">신시 (15:30~17:29)</option>
+            <option value="18">유시 (17:30~19:29)</option>
+            <option value="20">술시 (19:30~21:29)</option>
+            <option value="22">해시 (21:30~23:29)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="person-head second">둘째 · 상대 쪽</div>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="c-b-name">상대 이름 (또는 닉네임)</label>
+          <input id="c-b-name" type="text" placeholder="예: 이영희" autocomplete="off" value="">
+        </div>
+        <div class="field">
+          <label for="c-b-date">상대 생년월일 (양력)</label>
+          <input id="c-b-date" type="text" inputmode="numeric" pattern="[0-9]*"
+                 placeholder="예: 19911121" autocomplete="bday" value=""
+                 oninput="onCompatBirth('b')" onblur="onCompatBirthBlur('b')">
+          <div class="hint">숫자만 적으면 되네 · 1991년 11월 21일이면 19911121</div>
+          <div id="c-b-date-msg" class="field-msg"></div>
+        </div>
+        <div class="field">
+          <label for="c-b-hour">상대 태어난 시간</label>
+          <select id="c-b-hour">
+            <option value="-1" selected>모름</option>
+            <option value="0">자시 (23:30~01:29)</option>
+            <option value="2">축시 (01:30~03:29)</option>
+            <option value="4">인시 (03:30~05:29)</option>
+            <option value="6">묘시 (05:30~07:29)</option>
+            <option value="8">진시 (07:30~09:29)</option>
+            <option value="10">사시 (09:30~11:29)</option>
+            <option value="12">오시 (11:30~13:29)</option>
+            <option value="14">미시 (13:30~15:29)</option>
+            <option value="16">신시 (15:30~17:29)</option>
+            <option value="18">유시 (17:30~19:29)</option>
+            <option value="20">술시 (19:30~21:29)</option>
+            <option value="22">해시 (21:30~23:29)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-main" onclick="runCompat()">두 사람의 궁합, 지금 펼쳐 본다 →</button>
+    </div>
+
+    <div id="compat-result" class="box hidden">
+      <div class="box-title">💞 <span id="cr-title"></span> 궁합</div>
+      <div id="cr-free" class="freewrap"></div>
+
+      <div id="compat-paywall" class="paywall">
+        <h3>🔒 두 사람의 깊은 결은 아직 부적에 싸여 있네</h3>
+        <p>여기까지는 거저 짚어 준 것이네.<br>1,900원을 올리면 두 사람의 속 깊은 다섯 장이 차례로 펼쳐지겠네.</p>
+        <ul class="paylist">
+          <li>관계 유형별 심화 풀이 — 연인·상사·가족·동업, 이 관계에서 두 사람이 서로에게 어떤 존재인지</li>
+          <li>갈등 포인트와 현실 대처법 — 어디서 부딪히고, 그 자리에서 실제로 어떤 말을 꺼낼지</li>
+          <li>재물·일 시너지 — 둘이 힘을 합칠 때 돈이 붙는 자리와 새는 구멍</li>
+          <li>2027 정미년 두 사람 관계 흐름 — 달마다 기회와 조심할 때</li>
+          <li>월하선녀 1:1 궁합 비방 — 둘이 같이 채울 색·방위·자리·습관</li>
+        </ul>
+        <button class="btn-unlock" onclick="togglePayBox('compat')">💛 1단계: 1,900원 향불 올리기 (QR · 계좌)</button>
+        <div id="compat-paybox" class="hidden" style="margin-top:12px;background:rgba(6,6,10,0.8);border:1px solid rgba(211,172,95,0.35);border-radius:6px;padding:12px;">
+          <img src="pay_qr.jpg" alt="1,900원 토스 송금 QR" style="width:140px;height:140px;border-radius:6px;background:#fff;padding:4px;margin:0 auto 8px;display:block;">
+          <div style="font-size:16px;color:#fff;font-weight:700;user-select:all;-webkit-user-select:all;">우리은행 1002-647-439161</div>
+          <div style="font-size:14px;color:var(--gold-lt);margin-top:5px;">송금액: 1,900원 (계좌번호를 꾹 눌러 복사)</div>
+          <div style="font-size:14px;color:#b6a992;line-height:1.6;margin-top:10px;">송금하고 아래 오픈카톡에 입금자명만 남겨 주면 되네.<br>바로 <b>열람 암호코드</b>를 내려 보내겠네.</div>
+          <a href="https://open.kakao.com/o/sSY0hV0i" target="_blank" style="display:block;margin-top:10px;padding:14px 12px;border-radius:6px;background:#FEE500;color:#191919;font-size:15.5px;font-weight:800;text-decoration:none;text-align:center;">💬 2단계: 오픈카톡으로 암호코드 받기</a>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:10px;">
+          <input id="compat-code" type="text" placeholder="암호코드" style="flex:1;height:52px;padding:0 14px;font-size:16px;text-transform:uppercase;">
+          <button type="button" onclick="verifyCode('compat')" style="padding:0 18px;border:none;border-radius:6px;background:linear-gradient(160deg,#d3ac5f,#a8762c);color:#21160a;font-weight:800;font-size:15.5px;cursor:pointer;">열기</button>
+        </div>
+        <div id="compat-code-msg" style="font-size:14px;color:#ff9d86;margin-top:7px;min-height:18px;"></div>
+      </div>
+
+      <div id="compat-full" class="hidden"></div>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -727,9 +939,12 @@ let shuffledTarot = [];
 let lastSaju = null;
 
 function switchTab(t) {
-  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', (t === 'saju' ? i === 0 : i === 1)));
-  document.getElementById('panel-saju').classList.toggle('active', t === 'saju');
-  document.getElementById('panel-tarot').classList.toggle('active', t === 'tarot');
+  const map = { saju: 0, tarot: 1, compat: 2 };
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === map[t]));
+  ['saju', 'tarot', 'compat'].forEach(k => {
+    const p = document.getElementById('panel-' + k);
+    if (p) p.classList.toggle('active', k === t);
+  });
 }
 
 function setGender(g) {
@@ -749,9 +964,18 @@ function verifyCode(type) {
   const msgEl = document.getElementById(type + '-code-msg');
   const code = (inp.value || '').trim().toUpperCase();
   if (VALID_CODES.includes(code)) {
+    if (type === 'compat' && !lastCompat) {
+      runCompat();
+      if (!lastCompat) {
+        msgEl.style.color = '#e8563f';
+        msgEl.textContent = '먼저 두 사람의 생년월일을 적고 궁합을 펼쳐 보게.';
+        return;
+      }
+    }
     msgEl.textContent = '';
     if (type === 'saju') unlockSajuDemo();
-    else unlockTarotDemo();
+    else if (type === 'tarot') unlockTarotDemo();
+    else { if (!unlockCompatDemo()) { msgEl.style.color = '#e8563f'; msgEl.textContent = '먼저 두 사람의 생년월일을 적고 궁합을 펼쳐 보게.'; } }
   } else {
     msgEl.style.color = '#e8563f';
     msgEl.textContent = '그런 부적은 없네. 오픈카톡으로 받은 코드를 한 번 더 보면 되겠네.';
@@ -2834,7 +3058,7 @@ function dirMark(rev) {
 
 function setTopic(btn, t) {
   tarotTopic = t;
-  document.querySelectorAll('.pill').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('#panel-tarot .pill').forEach(p => p.classList.remove('on'));
   btn.classList.add('on');
   resetTarot();
 }
@@ -3084,6 +3308,891 @@ function renderTarotFull() {
     </div>
 
     <div class="unlocked-note">점괘는 여기까지라네 · 네가 고르는 것이 곧 운이지</div>
+  `;
+}
+
+
+/* =========================================================
+   궁합 — 계산 · 무료 풀이 · 유료 심화
+   ========================================================= */
+let compatRel = 'lover';
+let lastCompat = null;
+
+const COMPAT_REL_TYPES = {
+  lover: { name: '연인·썸', short: '연인·썸' },
+  boss: { name: '직장 상사·동료', short: '직장' },
+  family: { name: '부모·가족', short: '가족' },
+  friend: { name: '친구·동업자', short: '동업' }
+};
+
+const ZODIAC = [
+  { name: '쥐', emoji: '🐭' }, { name: '소', emoji: '🐮' }, { name: '호랑이', emoji: '🐯' }, { name: '토끼', emoji: '🐰' },
+  { name: '용', emoji: '🐲' }, { name: '뱀', emoji: '🐍' }, { name: '말', emoji: '🐴' }, { name: '양', emoji: '🐑' },
+  { name: '원숭이', emoji: '🐵' }, { name: '닭', emoji: '🐔' }, { name: '개', emoji: '🐶' }, { name: '돼지', emoji: '🐷' }
+];
+
+const COMPAT_HARM6 = { '자':'축','축':'자','인':'해','해':'인','묘':'술','술':'묘','진':'유','유':'진','사':'신','신':'사','오':'미','미':'오' };
+const COMPAT_TRINES = [['신','자','진'], ['해','묘','미'], ['인','오','술'], ['사','유','축']];
+
+function compatEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+function compatGa(w) { return w + josa(w, '이', '가'); }
+function compatEul(w) { return w + josa(w, '을', '를'); }
+function compatGwa(w) { return w + josa(w, '과', '와'); }
+
+function compatBranchRel(x, y) {
+  if (BRANCH_CLASH[x] === y) return { key: 'clash', pts: -8, name: '충' };
+  if (COMPAT_HARM6[x] === y) return { key: 'harm6', pts: 8, name: '육합' };
+  if (x === y) return { key: 'same', pts: 3, name: '같은 자리' };
+  if (COMPAT_TRINES.some(g => g.includes(x) && g.includes(y))) return { key: 'trine', pts: 5, name: '삼합' };
+  return { key: 'none', pts: 0, name: '무난' };
+}
+
+function compatClashName(x, y) {
+  const ix = BRANCH_K.indexOf(x), iy = BRANCH_K.indexOf(y);
+  const lo = Math.min(ix, iy), hi = Math.max(ix, iy);
+  const map = { '0-6':'자오', '1-7':'축미', '2-8':'인신', '3-9':'묘유', '4-10':'진술', '5-11':'사해' };
+  return map[lo + '-' + hi] || '';
+}
+
+function compatBranchBucket(calc) {
+  const keys = [calc.yearRel.key, calc.dayRel.key];
+  if (keys.includes('clash')) return 'clash';
+  if (keys.includes('harm6') || keys.includes('trine')) return 'harm';
+  if (keys.includes('same')) return 'same';
+  return 'plain';
+}
+
+function compatBand(score) {
+  if (score >= 85) return { key: 'S', name: '천생연분급 · 손에 잡히는 인연' };
+  if (score >= 75) return { key: 'A', name: '서로를 채우는 사이' };
+  if (score >= 65) return { key: 'B', name: '노력이 열매가 되는 사이' };
+  if (score >= 52) return { key: 'C', name: '애증이 같이 도는 사이' };
+  return { key: 'D', name: '거리를 알아야 오래 가는 사이' };
+}
+
+function buildCompatChart(name, y, m, d, hr) {
+  const yIdx = (y - 4) % 60;
+  const ys = (yIdx % 10 + 10) % 10, yb = (yIdx % 12 + 12) % 12;
+  const mBase = ((ys % 5) * 2 + 2) % 10;
+  const mb = (m + 1) % 12;
+  const ms = (mBase + (m - 1)) % 10;
+  const aa = Math.floor((14 - m) / 12);
+  const y2 = y + 4800 - aa;
+  const m2 = m + 12 * aa - 3;
+  const jdn = d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
+  const dIdx = (jdn + 49) % 60;
+  const ds = dIdx % 10, db = dIdx % 12;
+  let hs = -1, hb = -1;
+  if (hr >= 0) { hb = Math.floor(((hr + 1) % 24) / 2); hs = ((ds % 5) * 2 + hb) % 10; }
+
+  const counts = { '목':0, '화':0, '토':0, '금':0, '수':0 };
+  if (hs >= 0) { counts[STEMS_E[hs]] += 1.0; counts[BRANCH_E[hb]] += 1.1; }
+  counts[STEMS_E[ds]] += 1.4; counts[BRANCH_E[db]] += 1.1;
+  counts[STEMS_E[ms]] += 1.0; counts[BRANCH_E[mb]] += 1.8;
+  counts[STEMS_E[ys]] += 1.0; counts[BRANCH_E[yb]] += 1.1;
+  const ilgan = STEMS_K[ds], ilganE = STEMS_E[ds];
+  const an = analyzeOheng(counts, ilganE);
+  return {
+    name: name || '', year: y, month: m, day: d, hour: hr,
+    ilgan, ilganE, dayBranch: BRANCH_K[db], dayBranchE: BRANCH_E[db], dBranchIdx: db,
+    yBranch: BRANCH_K[yb], yBranchE: BRANCH_E[yb], yBranchIdx: yb,
+    mBranch: BRANCH_K[mb], mBranchE: BRANCH_E[mb],
+    yStemIdx: ys, mStemIdx: ms, dStemIdx: ds, hStemIdx: hs, hBranchIdx: hb,
+    counts, an, zodiac: ZODIAC[yb]
+  };
+}
+
+function compatBridgeElement(a, b) {
+  if (a.an.yongsin === b.an.yongsin) return a.an.yongsin;
+  const sum = {};
+  E_KEYS.forEach(k => { sum[k] = a.counts[k] + b.counts[k]; });
+  const cands = [a.an.yongsin, b.an.yongsin];
+  cands.sort((x, y) => sum[x] - sum[y]);
+  return cands[0];
+}
+
+function calcCompat(a, b) {
+  const eA = a.ilganE, eB = b.ilganE;
+  let relKey, relPts;
+  if (eA === eB) { relKey = 'same'; relPts = 5; }
+  else if (GEN[eA] === eB) { relKey = 'give'; relPts = 10; }
+  else if (GEN[eB] === eA) { relKey = 'receive'; relPts = 11; }
+  else if (CTRL[eA] === eB) { relKey = 'hold'; relPts = 7; }
+  else { relKey = 'press'; relPts = 4; }
+
+  let yongPts = 0;
+  if (eB === a.an.yongsin) yongPts += 6; else if (eB === a.an.huishin) yongPts += 3; else if (eB === a.an.gisin) yongPts -= 5;
+  if (eA === b.an.yongsin) yongPts += 6; else if (eA === b.an.huishin) yongPts += 3; else if (eA === b.an.gisin) yongPts -= 5;
+
+  const yearRel = compatBranchRel(a.yBranch, b.yBranch);
+  const dayRel = compatBranchRel(a.dayBranch, b.dayBranch);
+
+  const share = (ch, e) => ch.counts[e] / ch.an.total;
+  let comp = 0;
+  comp += Math.min(8, share(b, a.an.yongsin) * 26 + share(b, a.an.huishin) * 12);
+  comp += Math.min(8, share(a, b.an.yongsin) * 26 + share(a, b.an.huishin) * 12);
+  const compPts = Math.min(14, Math.round(comp));
+
+  const strongA = a.an.ratio >= 50, strongB = b.an.ratio >= 50;
+  const weakA = a.an.ratio < 42, weakB = b.an.ratio < 42;
+  let balKey, balPts;
+  if ((strongA && weakB) || (strongB && weakA)) { balKey = 'pair'; balPts = 5; }
+  else if (strongA && strongB) { balKey = 'bothStrong'; balPts = -5; }
+  else if (weakA && weakB) { balKey = 'bothWeak'; balPts = -3; }
+  else { balKey = 'mid'; balPts = 1; }
+
+  const raw = 50 + relPts + yongPts + yearRel.pts + dayRel.pts + compPts + balPts;
+  const score = Math.max(38, Math.min(98, Math.round(raw)));
+  const band = compatBand(score);
+  const bridgeE = compatBridgeElement(a, b);
+  return { score, raw, band, relKey, relPts, yongPts, yearRel, dayRel, compPts, balKey, balPts, bridgeE };
+}
+
+/* =========================================================
+   궁합 데이터 — 무료
+   ========================================================= */
+const REL_SUMMARY = {
+  lover: {
+    S: '처음부터 결이 맞는 인연이네. 서두르지 않아도 둘이 가는 방향이 같겠구나.',
+    A: '한쪽이 채워 주고 한쪽이 받쳐 주는 사이네. 표현만 조금 더 보태면 오래 가겠구나.',
+    B: '마음은 있는데 속도가 달라 엇갈릴 때가 있겠네. 기다림의 길이를 맞추면 단단해지겠구나.',
+    C: '끌림과 부딪힘이 같이 오는 사이네. 가까워질수록 서로의 선을 먼저 알아 두면 되겠구나.',
+    D: '지금은 서로가 서로에게 벅찬 기운이네. 거리를 조금 두는 쪽이 오히려 오래 가겠구나.'
+  },
+  boss: {
+    S: '손발이 척척 맞는 사이네. 위아래가 바뀌어도 둘의 판은 같이 커지겠구나.',
+    A: '서로의 부족한 것을 채워 주는 사이네. 일을 맡길 때 이유를 한 줄 적어 주면 더 잘 굴러가겠구나.',
+    B: '일의 방식은 다르지만 맞춰 가면 성과가 나는 사이네. 보고의 형식을 먼저 정해 두면 편해지겠구나.',
+    C: '긴장이 능률이 되는 사이네. 사적으로 얽히지 않고 일로만 부대끼면 오히려 실적이 나겠구나.',
+    D: '같이 일하면 서로 지치는 사이네. 역할과 보고선을 종이에 그어 두면 부딪힘이 줄겠구나.'
+  },
+  family: {
+    S: '말이 통하는 집안 인연이네. 서로가 서로에게 든든한 울타리가 되겠구나.',
+    A: '한쪽이 챙기고 한쪽이 받쳐 주는 사이네. 고맙다는 말을 한 번 더 꺼내면 오래 가겠구나.',
+    B: '마음은 가까운데 표현이 어긋나는 사이네. 잔소리 대신 안부 한 줄로 바꾸면 달라지겠구나.',
+    C: '정이 깊은 만큼 부딪힘도 큰 사이네. 옛 이야기를 꺼내지 않는 것이 평화의 열쇠이겠구나.',
+    D: '서로의 기대가 무거운 사이네. 각자 살아가는 선을 인정해 주면 관계가 오히려 풀리겠구나.'
+  },
+  friend: {
+    S: '손익을 넘어 서로를 키워 주는 사이네. 같이 벌이면 혼자일 때보다 판이 커지겠구나.',
+    A: '역할을 나누면 잘 굴러가는 사이네. 돈 이야기를 먼저 꺼내는 쪽이 관계를 지키겠구나.',
+    B: '아이디어와 현실이 서로 다른 사이네. 분업의 선을 그어 두면 성과가 남겠구나.',
+    C: '의리는 있는데 셈이 어긋나기 쉬운 사이네. 동업보다는 서로의 거래처로 남는 편이 낫겠구나.',
+    D: '같이 돈을 만지면 아쉬움이 남는 사이네. 동업보다 각자 벌고 각자 가는 쪽이 편하겠구나.'
+  }
+};
+
+const TALK_TIP = {
+  lover: {
+    give: '네가 먼저 챙기다가 서운함이 쌓이면 "이번엔 네가 나를 먼저 챙겨 줘"라고 귀엽게 말로 꺼내 보게. 짧은 메시지 몇 통보다 저녁 전화 한 통이 더 잘 통하겠네.',
+    receive: '받는 것에 익숙해지지 않게 고마운 순간을 그 자리에서 말로 꺼내 보게. 상대가 지치기 전에 네가 먼저 한 번 챙겨 주면 관계의 온도가 오래 유지되겠네.',
+    hold: '원하는 방향을 말할 때 하나만 정하지 말고 두 가지 중에서 고르게 해 주게. 상대가 "내가 고른 것"이라고 느끼면 훨씬 부드러워지겠네.',
+    press: '상대의 기준이 답답하게 느껴질 때는 결론을 다투지 말고 "나는 이렇게 느꼈어"로 말을 시작해 보게. 그 한 마디가 벽을 문으로 바꾸겠네.',
+    same: '둘 다 먼저 연락하지 않아서 시간이 길어지면, 먼저 "보고 싶었어" 한 줄 보내는 쪽이 이기는 관계이겠네. 속도가 같으니 한쪽이 반 박자만 늦춰 말하면 다툼이 줄겠네.'
+  },
+  boss: {
+    give: '네가 일을 떠맡을 때는 "이번 건은 내가 맡을게, 대신 그 건은 정리해 줘"처럼 역할을 나눠서 말해 보게. 말로 적어 두면 나중에 서운함이 줄겠네.',
+    receive: '받은 도움은 그 자리에서 "덕분에 빨리 끝났어"라고 짧게 확인해 주게. 상대가 이끄는 만큼 네가 결과로 보여 주면 보고가 빨라지겠네.',
+    hold: '지시할 때는 해야 할 일과 기준을 두 줄로 적어서 전달해 보게. 이유를 한 줄 곁들이면 상대는 지시가 아니라 방향으로 받아들이겠네.',
+    press: '보고할 때는 길게 설명하기보다 결론과 숫자를 먼저 꺼내 보게. 어느 건은 이렇게, 어느 건은 저렇게 두 안을 적어 가면 위에서 고르기 쉬워지겠네.',
+    same: '일의 방식이 비슷하니 처음엔 편한데, 둘 다 자기 방식이 맞다고 굳으면 평행선이 되겠네. "이번 건은 네 방식으로 하자"를 한 번씩 번갈아 말해 보게.'
+  },
+  family: {
+    give: '네가 다 챙기다가 지칠 때는 "이번에는 네가 해 줘"를 미안해하지 말고 말해 보게. 가족은 부탁을 미뤄 두면 더 서운해하니 그 자리에서 짧게 꺼내는 쪽이 낫겠네.',
+    receive: '받은 것을 당연하게 여기지 말고 "덕분에 편했어"처럼 짧게 고마움을 말로 꺼내 보게. 부모와 자식 사이일수록 이 한 마디가 오래 남겠네.',
+    hold: '상대의 생활을 챙기기 전에 "이건 네가 정해"라고 한 번 넘겨 보게. 결정을 넘겨받은 사람은 고맙다고 느끼지만, 다 정해 주면 잔소리로 들리겠네.',
+    press: '잔소리처럼 들리는 말이 힘들 때는 따지지 말고 "그 말이 나는 이렇게 들려"라고 감정만 짧게 전해 보게. 반응을 바꾸려 하지 않아도 말투가 먼저 달라지겠네.',
+    same: '고집이 닮아서 한 번 어긋나면 둘 다 먼저 풀지 않겠네. 그럴 때는 옛 일은 꺼내지 말고 지금의 일 하나만 짧게 말하면 이르게 풀리겠네.'
+  },
+  friend: {
+    give: '네가 먼저 판을 벌일 때는 "이번엔 내가 밑천을 댈 테니 너는 이걸 맡아 줘"처럼 역할과 몫을 말로 정해 보게. 처음에 적어 두면 나중이 편하겠네.',
+    receive: '받은 만큼은 기회가 왔을 때 먼저 되돌려 주게. 상대가 재주를 보이는 만큼 네가 결과로 갚으면 두 사람 사이에 오해가 남지 않겠네.',
+    hold: '네가 방향을 정할 때는 상대가 의견을 낼 자리를 먼저 만들어 주게. "돈은 내가 볼 테니 사람은 네가 봐"처럼 나누면 오히려 더 커지겠네.',
+    press: '상대의 속도에 밀린다고 느껴질 때는 틀린 게 아니라 다른 것이라고 말해 보게. 조건은 자존심 싸움이 되기 전에 문서로 적어 두면 깔끔하겠네.',
+    same: '둘 다 비슷해서 판단도 닮으니, 큰 결정은 서로 다른 사람 하나씩을 더 불러 들어 보게. 돈 이야기는 친할수록 먼저 꺼내는 쪽이 오래 가겠네.'
+  }
+};
+
+const SPACE_TIP = {
+  lover: {
+    clash: '부딪히는 기운이 있으니 연락이 뜸한 날은 이유를 지어내기보다 "나 지금 좀 가라앉아 있어"라고 짧게 알려 주게. 하루 이틀은 각자 시간을 갖는 거리감이 오히려 약이 되겠네.',
+    harm: '합이 있는 배치라 자주 붙고 싶어지겠네. 그래도 일주일에 하루는 각자만의 시간을 두어야 그 합이 오래 가겠구나.',
+    same: '닮은 기운이라 같이 있으면 편한데, 하루 종일 붙어 있으면 답답해질 수 있겠네. 자주 만나되 한 번은 따로 친구를 만나는 쪽이 낫겠구나.',
+    plain: '특별히 부딪힐 기운은 없으니, 만남의 간격을 일정하게 두는 쪽이 편하겠네. 바쁠 때는 하루 전에 짧게 알려 주는 습관이면 충분하겠구나.'
+  },
+  boss: {
+    clash: '부딪히는 기운이 있으니 업무 시간 뒤에 사적인 이야기를 섞지 않는 쪽이 낫겠네. 보고는 문서로, 일정은 눈으로 보이게 두면 거리감이 오히려 일을 살리겠구나.',
+    harm: '합이 있는 배치라 일이 잘 맞겠네. 다만 너무 가까워지면 실수도 편하게 넘어가니, 중요한 결정은 한 번 더 확인하는 거리를 두면 되겠네.',
+    same: '일하는 방식이 닮아서 말이 잘 통하겠네. 한 업무를 둘 다 맡는 경우만 피하면 불필요한 부딪힘이 줄겠구나.',
+    plain: '적당한 거리가 있는 배치라 일로만 깔끔하게 부대끼기 좋겠네. 회식 자리보다 업무 시간의 소통을 두텁게 하면 되겠구나.'
+  },
+  family: {
+    clash: '부딪히는 기운이 있으니 자주 만나 가까이하는 것보다, 한 달에 한 번 식사하고 그 사이엔 연락 정도로 두는 거리가 오히려 사이를 지키겠구나.',
+    harm: '합이 있는 배치라 자주 보고 싶어지겠네. 그래도 각자의 생활에 아침저녁 안부 한 번 정도면 충분하고, 서로의 결정에 끼어드는 거리만 한 발 물러서면 되겠네.',
+    same: '닮은 기운이라 고집도 닮았겠네. 한자리에서 오래 부대끼지 말고 화제가 무거워지면 자리를 먼저 일어나는 게 지혜이겠구나.',
+    plain: '부딪힘도 합도 큰 편은 아니라 무난한 거리가 맞겠네. 중요한 일만 꼼꼼히 챙기고 나머지는 각자에게 맡기면 편하겠구나.'
+  },
+  friend: {
+    clash: '부딪히는 기운이 있으니 돈과 일을 엮는 것보다 적당한 간격을 두고 소식을 나누는 사이가 오래 가겠네. 일로 엮여야 한다면 역할 구분을 문서로 남기게.',
+    harm: '합이 있는 배치라 같이 있으면 일이 잘 굴러가겠네. 다만 너무 붙어 다니면 서로 사적인 한도까지 넘보게 되니, 하루의 리듬은 따로 두는 쪽이 낫겠구나.',
+    same: '닮은 기운끼리라 판단도 비슷하니 속도가 붙겠네. 매주 정해진 날에만 일 이야기를 하는 정도의 거리면 충분하겠구나.',
+    plain: '큰 부딪힘도 합도 없는 무난한 배치라, 규칙을 정해 두면 오래 가겠네. 일과 사적인 이야기를 한 자리에서 섞지 않는 것만으로 충분하겠구나.'
+  }
+};
+
+function compatEGapText(a, b, relKey) {
+  const eA = a.ilganE, eB = b.ilganE;
+  const nA = OEHENG[eA].name, nB = OEHENG[eB].name;
+  if (relKey === 'give') return `상대의 일간은 ${eB}(${nB}), 네 일간은 ${eA}(${nA})라네. 네 ${eA} 기운이 상대의 ${compatEul(eB)} 생해 주는 사이니, 네가 먼저 챙기고 이끄는 쪽이 되기 쉽겠구나. 시작은 네가 트는데, 시간이 가면 그 물꼬가 상대 쪽으로만 흐를 수 있겠네.`;
+  if (relKey === 'receive') return `상대의 일간은 ${eB}(${nB}), 네 일간은 ${eA}(${nA})라네. 상대의 ${eB} 기운이 ${compatEul('네 ' + eA)} 생해 주는 사이니, 곁에 있으면 네게 밑천이 들어오는 자리이겠구나. 다만 받는 것에 익숙해지면 상대가 조용히 지치겠네.`;
+  if (relKey === 'hold') return `상대의 일간은 ${eB}(${nB}), 네 일간은 ${eA}(${nA})라네. ${compatGa('네 ' + eA)} 상대의 ${compatEul(eB)} 눌러 쥐는 사이니, 현실과 돈, 방향을 네가 정하는 쪽이 되기 쉽겠구나. 상대는 자기 뜻을 펼 자리가 좁다고 느낄 수 있겠네.`;
+  if (relKey === 'press') return `상대의 일간은 ${eB}(${nB}), 네 일간은 ${eA}(${nA})라네. ${compatGa('상대의 ' + eB)} ${compatEul('네 ' + eA)} 누르는 사이니, 상대의 기준과 속도가 네게는 벽처럼 느껴질 때가 있겠구나. 그런데 그 눌림이 네가 흐트러질 때 잡아 주는 줄이 되기도 하겠네.`;
+  return `두 사람의 일간이 모두 ${eA}(${nA})라네. 같으면 말이 잘 통하고 속도도 닮아 처음엔 거울을 보는 것처럼 편하겠구나. 그런데 약점도 같이 겹쳐서, 둘 다 급할 때 같이 급해지고 둘 다 지칠 때 같이 지치겠네.`;
+}
+
+function compatBalText(a, b, balKey) {
+  const ra = a.an.ratio, rb = b.an.ratio;
+  if (balKey === 'pair') {
+    const aStrong = ra >= 50;
+    const strongWord = aStrong ? '네 쪽' : '상대 쪽';
+    const weakWord = aStrong ? '상대 쪽' : '네 쪽';
+    const sr = aStrong ? ra : rb, wr = aStrong ? rb : ra;
+    return `기운의 무게를 보면 ${strongWord}이 받침 ${sr}%로 강하고 ${weakWord}은 ${wr}%로 얇네. 넘치는 쪽이 끌고 얇은 쪽이 따라가는 배치라, 잘 맞으면 서로를 채워 주는 짝이 되지만, 끌어 주는 쪽이 피곤함을 말하지 않으면 어느 날 갑자기 멈추게 되겠구나.`;
+  }
+  if (balKey === 'bothStrong') return `두 사람 다 받침이 강한 팔자라네(네 쪽 ${ra}%, 상대 쪽 ${rb}%). 둘 다 자기 뜻이 굳고 지기 싫어하니, 잘 맞을 때는 기세가 두 배지만 부딪히면 결론이 안 나겠구나. 한 번씩 양보를 번갈아 맡는 규칙이 필요하겠네.`;
+  if (balKey === 'bothWeak') return `두 사람 다 받침이 얇은 팔자라네(네 쪽 ${ra}%, 상대 쪽 ${rb}%). 서로가 서로에게 기댈 곳이 되어 주고 싶은 마음은 큰데, 둘 다 지칠 때 같이 지쳐서 버팀목이 사라지겠구나. 각자 기운을 채우는 시간을 따로 두는 것이 오히려 관계를 살리겠네.`;
+  return `한쪽이 치우치지 않고 균형을 잡은 배치라네(네 쪽 ${ra}%, 상대 쪽 ${rb}%). 큰 기복 없이 무난하게 흐르는 것처럼 보이지만, 그 무난함이 무관심으로 굳지 않게 한 달에 한 번은 마음을 꺼내 확인하면 되겠구나.`;
+}
+
+function compatSupplyText(a, b) {
+  const one = (me, other, meWord, otherWord, otherPoss) => {
+    const e = me.an.yongsin;
+    const sh = other.counts[e] / other.an.total;
+    if (sh >= 0.22) return `${otherPoss} 팔자에는 ${meWord} 필요한 ${e} 기운이 제법 실려 있어서, 곁에 있으면 기운이 채워지는 쪽이겠구나.`;
+    if (sh >= 0.09) return `${otherPoss} 팔자에는 ${meWord} 필요한 ${e} 기운이 조금은 있지만 넉넉지는 않으니, 나머지는 스스로 채우면 되겠네.`;
+    return `${otherPoss} 팔자에는 ${meWord} 필요한 ${e} 기운이 거의 없으니, 그 기운은 물건과 자리로 직접 채우는 쪽이 빠르겠구나.`;
+  };
+  return one(a, b, '네게', '너에게', '상대') + ' ' + one(b, a, '상대에게', '상대에게', '네');
+}
+
+/* =========================================================
+   궁합 데이터 — 유료 심화
+   ========================================================= */
+const REL_DEEP_INTRO = {
+  lover: '연인·썸의 궁합은 두 사람이 서로의 빈자리를 무엇으로 채우느냐를 보는 자리라네. 타고난 결이 얼마나 맞는지도 중요하지만, 이 관계는 기다림의 길이와 표현의 온도가 맞을 때 오래 가겠구나. 한쪽은 벌써 마음을 정했는데 다른 쪽은 아직 재는 중이면, 그 속도 차이가 시험을 만들겠네.',
+  boss: '직장에서의 궁합은 좋고 나쁨보다 역할과 호흡을 보는 자리라네. 둘의 기운이 어떻게 맞물려 일이 굴러가는지, 누가 앞에서 끌고 누가 뒤에서 받치는지가 이 관계의 핵심이겠구나. 성격이 다르다는 것이 꼭 나쁜 것은 아니고, 일할 때의 결이 맞으면 오히려 강점이 되겠네.',
+  family: '가족 궁합은 고를 수 없는 관계라서 더 조심히 봐야 하겠구나. 좋을 때의 정보다 나쁠 때의 말이 관계를 오래 남기기 때문이지. 타고난 기운이 서로 어떻게 부딪히고 어떻게 받쳐 주는지, 그리고 오래된 역할을 바꿀 수 있는지가 이 자리의 핵심이겠네.',
+  friend: '친구·동업자 궁합은 정이 아니라 셈이 관계를 지키는 자리라네. 같이 놀 때는 기운이 맞아도 돈과 역할이 얽히면 다른 얼굴이 나오지. 누가 결정하고 누가 받쳐 주고, 이익과 손실을 어떻게 나눌지가 이 관계의 진짜 궁합이겠구나.'
+};
+
+function compatERelDeep(a, b, relKey) {
+  const eA = a.ilganE, eB = b.ilganE;
+  const nA = OEHENG[eA].name, nB = OEHENG[eB].name;
+  if (relKey === 'give') return `네 ${eA}(${nA}) 기운이 상대의 ${eB}(${nB}) 기운을 생해 주는 관계라네. 관계의 물꼬를 네가 먼저 트는 자리라서 시작은 좋은데, 시간이 지나면 네 기운이 그쪽으로 계속 흘러가 정작 네 밥상은 비어 보일 수 있겠구나. 이 관계는 네가 베풀되 어떻게 돌려받을지를 미리 말해 두어야 오래 가겠네.`;
+  if (relKey === 'receive') return `상대의 ${eB}(${nB}) 기운이 네 ${eA}(${nA}) 기운을 생해 주는 관계라네. 상대의 기운이 네게 밑천으로 들어오는 자리라 곁에 있으면 일이 풀리고 기운이 오르는 것을 느끼겠구나. 다만 받는 것에 익숙해지면 상대가 조용히 지치니, 받은 만큼 말로도 되돌려 주는 사람이 되면 이 관계는 오래 가겠구나.`;
+  if (relKey === 'hold') return `네 ${eA}(${nA}) 기운이 상대의 ${eB}(${nB}) 기운을 눌러 쥐는 관계라네. 현실과 돈, 방향을 네가 정하는 자리라서 관계가 안정되기 쉽지만, 상대는 자기 뜻이 잘 안 세워진다고 느낄 수 있겠구나. 네가 쥔 것을 가끔 내려놓고 상대가 고르게 하면 관계가 한결 편해지겠네.`;
+  if (relKey === 'press') return `상대의 ${eB}(${nB}) 기운이 네 ${eA}(${nA}) 기운을 누르고 다스리는 관계라네. 상대의 기준과 속도가 네게는 벽처럼 느껴질 때가 있겠구나. 그런데 이 눌림이 무조건 나쁜 것은 아니고, 네가 흐트러질 때 잡아 주는 줄이기도 하지. 다만 눌리는 느낌이 오래 쌓이면 말이 안 나오게 되니, 작은 것이라도 그 자리에서 말로 꺼내는 연습이 필요하겠네.`;
+  return `두 사람의 일간이 같은 ${eA}(${nA}) 오행이라네. 말이 통하고 속도도 닮아 처음엔 거울을 보는 것처럼 편하겠구나. 그런데 같다는 것은 약점도 같이 겹친다는 뜻이지. 둘 다 급한 곳에서 같이 급해지고, 둘 다 지칠 때 같이 지쳐서 한 번에 무너지겠네. 한쪽이 쉴 때 다른 한쪽이 받쳐 주는 역할을 번갈아 정해 두면 이 관계는 오래 가겠네.`;
+}
+
+const ILGAN_PAIR_STYLE = {
+  '갑': '갑목은 곁에 있는 사람을 자기 나무 그늘에 들이려 하네. 든든하지만 가끔은 숨이 막히게 하고, 자기가 정한 방향으로 상대도 데려가려 하지. 속은 따뜻한데 표현이 곧아서 오해를 사기 쉬운 사람이겠구나.',
+  '을': '을목은 상대의 결에 맞춰 휘어지는 사람이라네. 곁에 있으면 편하고 센스가 좋아 분위기를 잘 맞추지. 다만 속으로는 다 셈을 하고 있어서, 선을 넘으면 소리 없이 멀어지겠구나.',
+  '병': '병화는 곁에 있는 사람을 환하게 비춰 주는 사람이라네. 기분이 좋으면 상대까지 밝아지고 표현도 직진이지. 다만 자기 열기가 식을 때 상대가 느끼는 온도 차가 크겠구나.',
+  '정': '정화는 작은 촛불처럼 곁의 사람을 조용히 살피는 사람이라네. 말수는 적어도 상대가 필요한 것을 먼저 알아채지. 다만 혼자 삼키는 서운함이 쌓이면 오래 안 잊겠구나.',
+  '무': '무토는 산처럼 곁에 있는 사람을 받아 주는 사람이라네. 한번 품으면 쉽게 밀어내지 않고 시간이 갈수록 믿음이 쌓이지. 다만 고집이 세서 한번 정한 생각을 바꾸는 데 오래 걸리겠구나.',
+  '기': '기토는 밭흙처럼 상대가 놓친 것을 조용히 챙기는 사람이라네. 작은 것을 잘 기억하고 실속이 있지. 다만 속에 담아 둔 말이 쌓여서 어느 날 차갑게 정리해 버리겠구나.',
+  '경': '경금은 칼처럼 곁의 사람에게 솔직한 사람이라네. 미운 것도 좋은 것도 말하고 결단이 빠르지. 다만 그 날카로움이 상대에겐 상처가 될 때가 있겠구나.',
+  '신': '신금은 보석처럼 곁의 사람을 빛나게 다듬어 주는 사람이라네. 눈이 밝고 안목이 있어 상대의 부족한 것을 먼저 보지. 다만 기준이 높아 곁의 사람이 자주 시험받는다고 느끼겠구나.',
+  '임': '임수는 큰 물처럼 곁의 사람을 품고 밀고 나가는 사람이라네. 스케일이 크고 지키는 범위가 넓지. 다만 자기 바다에 상대를 다 들이려 하면 상대가 숨이 차겠구나.',
+  '계': '계수는 이슬처럼 곁의 사람 속을 정확히 읽는 사람이라네. 섬세하고 직관이 좋아 말하지 않은 것도 먼저 알지. 다만 생각이 많아 혼자 상처받고 혼자 거두어들이겠구나.'
+};
+
+const REL_BAND_DEEP = {
+  lover: {
+    S: '연인으로서 이 점수는 드문 배치라네. 타고난 기운이 서로의 빈 곳을 채우고, 부딪히는 자리마저 두 사람을 더 가깝게 만드는 쪽으로 작동하겠구나. 다만 너무 순조로워서 한쪽이 소홀해지는 순간이 오면 그때가 첫 시험이니, 설렘이 식는 것이 아니라 편해지는 것임을 잊지 말고 고마움을 말로 꺼내 두면 되겠네.',
+    A: '서로를 채워 주는 연인 자리라네. 한쪽이 기대면 다른 쪽이 받쳐 주고, 그 역할이 번갈아 돌 때 관계가 오래 가겠구나. 다만 표현이 적은 쪽이 있어 그 사람이 마음을 접는 속도가 빠르겠네. 먼저 마음을 꺼내는 쪽이 조금 더 손해를 봐도 이 관계에서는 이기는 법이겠구나.',
+    B: '마음과 현실 사이에서 속도를 맞춰 가는 연인 자리라네. 한쪽이 먼저 결론을 바라는 만큼 다른 쪽은 준비할 시간이 필요하니, 서두르는 쪽이 한 박자 늦추면 관계가 훨씬 수월해지겠구나. 크게 나쁜 배치는 아니고, 시간을 두고 쌓으면 단단함이 남겠네.',
+    C: '끌림과 부딪힘이 함께 도는 연인 자리라네. 좋을 때는 세상에 둘도 없는데 서운함이 생기면 누구도 먼저 풀지 않아 오래 끌겠구나. 이 관계는 감정이 아니라 규칙으로 지켜야 하니, 다툰 날에는 반드시 이틀 안에 다시 이야기하겠다는 약속 하나만 정해 두면 되겠네.',
+    D: '지금 이 연인 자리는 서로에게 너무 고된 기운이라네. 한쪽이 챙기려 하면 다른 쪽은 눌린다고 느끼고, 가까이할수록 서로의 결이 맞지 않아 지치겠구나. 다만 이 배치가 꼭 나쁜 인연은 아니고, 거리와 만남의 간격을 스스로 정하고 연락의 속도를 낮추면 오히려 몇 해를 버틸 수도 있겠네.'
+  },
+  boss: {
+    S: '직장에서 이 점수는 손발이 척척 맞는 자리라네. 한쪽이 판을 짜면 다른 쪽이 결과를 받쳐 주어, 둘 중 누가 위에 있어도 일이 잘 굴러가겠구나. 다만 너무 잘 맞아서 다른 사람이 끼어들 틈이 없어질 수 있으니, 팀이 커질 때는 역할을 나눠 적어 두는 쪽이 낫겠네.',
+    A: '서로 부족한 것을 채워 주는 일 자리라네. 한쪽은 방향을, 한쪽은 디테일을 맡으면 성과가 잘 나겠구나. 다만 위에 있는 쪽이 이유를 말하지 않고 지시만 하면 아래 쪽이 지치기 쉬우니, 지시에 한 줄 설명을 붙이는 습관이면 오래 가겠네.',
+    B: '일하는 방식이 달라 처음엔 답답하지만 맞추면 성과가 남는 자리라네. 보고의 형식과 마감의 기준을 먼저 정해 두면 서로 편해지겠구나. 한쪽이 속도를 내면 다른 쪽이 정확함을 챙기는 식으로 역할을 갈라 놓으면 오히려 강점이 되겠네.',
+    C: '긴장이 능률로 바뀌는 일 자리라네. 서로를 프로답게 대하면 실적이 나지만, 사적으로 가까워지거나 감정이 얽히면 일이 복잡해지겠구나. 업무 시간과 사적인 시간을 분명히 나누면 이 관계는 오히려 단단해지겠네.',
+    D: '같이 일하면 서로 지치는 자리라네. 역할과 보고선이 겹치면 누가 잘못했는지를 두고 소모가 크겠구나. 꼭 한 팀이어야 한다면 업무를 종이에 나눠 적고, 보고는 정해진 한 사람을 통하는 식으로 선을 그어 두면 버틸 수 있겠네.'
+  },
+  family: {
+    S: '가족으로 이 점수는 말이 통하는 복된 자리라네. 세대가 달라도 기운이 이어져서 서로의 말을 잘 알아듣겠구나. 다만 서로 너무 잘 알아서 말을 아끼다가 마음이 상할 수 있으니, 고마운 것도 그 자리에서 짧게 말로 꺼내면 더 좋겠네.',
+    A: '한쪽이 챙기고 한쪽이 받쳐 주는 가족 자리라네. 어려운 일이 생기면 서로가 서로에게 울타리가 되어 주겠구나. 다만 챙기는 쪽이 자기 일처럼 다 떠안지 않도록, 부탁을 나눠 하는 연습이 필요하겠네.',
+    B: '마음은 가까운데 표현이 어긋나는 가족 자리라네. 서운한 것을 잔소리로 내보내면 상대는 그 말만 기억하니, 바라는 것을 한 줄로 적어 말해 보면 달라지겠구나. 관계가 나쁜 것이 아니라 말투가 아직 서툰 것뿐이겠네.',
+    C: '정이 깊은 만큼 부딪힘도 큰 가족 자리라네. 오래된 서운함이 꺼내질 때마다 같은 자리를 맴돌겠구나. 지난 일은 넘기고 이번 일 하나만 말하는 규칙을 정하면 관계가 한결 가벼워지겠네.',
+    D: '서로의 기대가 무거운 가족 자리라네. 기대가 클수록 실망도 크고, 가까우니까 더 아프게 말하게 되겠구나. 각자 살아가는 선을 인정하고 자주 만나기보다 일정한 간격으로 소식을 나누는 쪽이 오히려 관계를 오래 이어 가겠네.'
+  },
+  friend: {
+    S: '친구·동업자로 이 점수는 드문 자리라네. 서로 다른 재주가 맞물려 있어서 혼자일 때와 달리 판이 커지겠구나. 다만 돈이 커질수록 말로만 믿기 어려워지니, 지분과 역할을 처음부터 문서로 남겨 두면 이 관계는 오래 가겠네.',
+    A: '역할을 나누면 잘 굴러가는 동업 자리라네. 한쪽은 아이디어와 길을 내고 다른 쪽은 현실을 받쳐 주니, 서로의 몫을 인정하면 성과가 남겠구나. 다만 돈 이야기를 미루면 나중에 오해가 쌓이니, 수익 배분을 먼저 꺼내는 쪽이 관계를 지키겠네.',
+    B: '아이디어와 현실이 서로 다른 자리라네. 한쪽은 앞을 보고 다른 쪽은 뒤를 보니, 분업의 선을 그어 두면 오히려 안정되겠구나. 동업을 염두에 둔다면 결정권과 손익의 경계를 종이에 적어 두는 것이 먼저이겠네.',
+    C: '의리는 있는데 셈이 어긋나기 쉬운 자리라네. 친구로는 잘 지내도 돈을 엮으면 서로가 손해를 본다고 느끼기 쉽겠구나. 동업보다는 서로의 거래처나 조력자로 남는 편이 관계를 오래 지키겠네.',
+    D: '같이 돈을 만지면 아쉬움이 남는 자리라네. 한쪽은 더 챙겼다고 생각하고 다른 쪽은 더 버렸다고 느끼기 쉬우니, 동업은 권하지 않겠구나. 각자 벌고 각자 가되, 급할 때 사람만 빌려주는 사이로 남는 것이 이 자리에 맞겠네.'
+  }
+};
+
+const CLASH_BRANCH_TXT = {
+  '자오': '자(물)와 오(불)가 정면으로 부딪히는 자리라네. 한쪽은 밤에 생각이 깊어지고 다른 쪽은 한낮처럼 뜨거우니, 생활 리듬과 감정의 온도가 정반대이겠구나. 낮에 신나게 움직이는 쪽과 밤에 조용히 가라앉는 쪽이 같은 지붕 아래서 서로를 이해하기 어렵겠네.',
+  '축미': '축(얼어붙은 흙)과 미(여름 흙)가 맞서는 자리라네. 둘 다 고집이 세고 말을 늦게 꺼내서, 한번 삐치면 소리 없이 오래 조용히 이어지겠구나. 서로 괜찮다고 말하면서 속은 전혀 괜찮지 않은 상태로 오래 가겠네.',
+  '인신': '인(뻗는 나무)과 신(베는 쇠)이 부딪히는 자리라네. 한쪽은 일단 가 보자고 하고 다른 쪽은 멈추고 다듬자고 하니, 속도와 결단에서 자주 엇갈리겠구나. 다만 두 기운이 합쳐지면 빠르게 벌고 정확하게 수습하는 짝이 될 수도 있겠네.',
+  '묘유': '묘(봄 꽃)와 유(가을 칼)가 부딪히는 자리라네. 한쪽은 감정을 다정하게 다루고 다른 쪽은 기준을 정확하게 따지니, 무심코 던진 한마디가 오래 서운함으로 남겠구나. 감정과 기준을 같은 자리에서 겨루지 않는 것이 이 관계의 과제이겠네.',
+  '진술': '진(용의 물 흙)과 술(마른 불 흙)이 부딪히는 자리라네. 둘 다 책임감이 세서 자기 방식으로 해내려다 보니, 주도권을 두고 다투기 쉽겠구나. 누가 결정하느냐보다 무엇을 같이 결정할 것인가를 먼저 정하면 덜 부딪히겠네.',
+  '사해': '사(뱀의 불)와 해(겨울 바다)가 부딪히는 자리라네. 한쪽은 성급하게 결론을 내고 다른 쪽은 받아 주다가 지치니, 밀고 당기는 속도가 엇갈리겠구나. 결론을 내리는 시간을 하루로 정해 두면 그 틈이 메워지겠네.'
+};
+
+const PAIR_CONFLICT_TITLE = {
+  give: '주는 쪽이 마르는 자리',
+  receive: '받는 쪽이 당연해지는 자리',
+  hold: '쥔 쪽이 답답한 자리',
+  press: '눌린 쪽이 참다 터지는 자리',
+  same: '같아서 부딪히는 자리'
+};
+
+const PAIR_CONFLICT = {
+  give: '네가 상대를 생해 주는 사이에서 가장 큰 위험은 네가 다 챙기다가 말라 버리는 것이겠네. 상대는 네가 늘 있는 줄 알아서 고마움을 잃기 쉬우니, "이번은 네가 해 줘"를 말로 정하지 않으면 어느 날 네가 갑자기 지쳐 관계를 접게 되겠구나.',
+  receive: '상대가 네게 밑천을 대 주는 사이에서 부딪힘은 받는 쪽이 당연해지는 순간에 오겠네. 상대가 먼저 지치고 나서야 알게 되니, 받은 것을 말로 확인하고 가끔은 계산서를 네가 내는 쪽이 되면 그 틈이 메워지겠구나.',
+  hold: '네가 상대를 눌러 쥐는 사이에서 부딪힘은 "왜 말을 안 해?"의 형태로 오겠네. 상대는 의견을 꺼내도 안 들어줄 것 같아서 입을 닫고, 너는 상대가 무관심하다고 느끼게 되지. 상대에게 선택지 두 개를 주고 고르게 하면 그 굴레가 풀리겠구나.',
+  press: '상대가 너를 누르는 사이에서 부딪힘은 참고 참다 폭발하거나 아예 마음을 닫는 쪽으로 오겠네. 네가 불편한 것을 말해 본 적이 없으면 상대는 모르고 지나가더구나. 큰 일이 생기기 전에 작은 불편을 그때그때 말로 꺼내 두면 큰 부딪힘이 줄겠네.',
+  same: '같은 오행끼리 부딪힘은 작은 자존심 싸움에서 오겠네. 둘 다 지지 않으려 하고, 둘 다 먼저 연락하지 않아서 시간이 길어지겠구나. 이 관계에서는 먼저 "그건 좀 서운했어"라고 말하는 쪽이 진짜 강한 쪽이겠네.'
+};
+
+const PAIR_COPE = {
+  lover: ['다툰 날에는 결론을 이끌어 내려 하기보다, 그날 밤에는 "내 마음이 어땠는지"만 세 줄로 적어 보내 보게.', '이틀 안에 먼저 손을 내미는 쪽이 이기는 규칙 하나만 정해 두면 오래 끌지 않겠네.'],
+  boss: ['부딪힘이 생기면 감정을 꺼내기보다 업무의 사실과 일정으로 말을 옮겨 보게.', '두 안을 적어 올려 위에서 고르게 하면 위아래가 모두 편해지겠네.'],
+  family: ['부딪힐 때 오래된 일을 꺼내면 같은 자리만 맴도니, 지금 이번 일 하나만 꺼내 말해 보게.', '말이 끝나면 잠시 자리를 비워 각자 몸을 움직여 주면 서운함이 가라앉겠네.'],
+  friend: ['불편한 말은 술자리 말고 평소에 한 장에 적어 나눠 보게.', '합의한 역할과 금액은 문자나 메모로 남겨 두면 둘 다 후회가 줄겠네.']
+};
+
+const SYNERGY_INTRO = {
+  lover: '연인 사이의 돈은 각자 벌어 각자 쓰는 법을 아는 데서 편해지겠구나. 데이트 비용, 여행 경비, 미래에 대한 약속까지 한 번은 숫자로 꺼내 놓아야 서운함이 쌓이지 않겠네. 이 관계에서 돈이 붙는 자리는 한쪽이 쓰고 다른 쪽이 채우는 곳이 아니라, 둘이 같이 정한 목표 통장을 만들 때이겠구나.',
+  boss: '직장에서의 재물은 두 사람이 같이 벌어서 나누는 구조라기보다, 서로의 성과가 서로의 몫을 만들어 주는 자리라네. 한쪽이 매출을 만들면 다른 쪽이 일의 값을 지켜 주는 식으로 맞물릴 때 서로의 단가가 올라가겠구나. 반대로 공이 누구에게 가는지가 흐려지면 돈보다 감정이 먼저 상하겠네.',
+  family: '가족 사이의 돈은 애정과 계산이 가장 많이 섞이는 자리라네. 한쪽이 챙기고 다른 쪽이 받아 주는 것이 당연해지는 순간 서운함이 쌓이니, 큰 지출과 부양의 몫을 한 번은 말로 꺼내 놓아야 하겠구나. 이 관계의 돈은 버는 것보다 새는 자리를 먼저 막는 쪽이 식구 모두의 숨통을 틔워 주겠네.',
+  friend: '친구·동업자 사이의 재물은 정이 아니라 합의가 지켜 주는 자리라네. 이익과 손실을 어떻게 나누고, 누가 무엇을 결정하며, 갈라설 때는 어떻게 할지를 처음에 적어 두면 나중에 얼굴을 붉히지 않겠구나. 돈 이야기를 미루면 수익보다 오해가 먼저 쌓이겠네.'
+};
+
+const MONEY_STYLE = {
+  '갑': '큰 판을 보고 오래 버티는 쪽이라 큰 거래 하나에서 판이 커지지만, 현금이 마를 때 자존심 때문에 도움을 못 구하겠구나.',
+  '을': '작은 수익 여러 갈래를 동시에 돌리는 쪽이라 부업과 중개, 틈새 시장에서 돈이 붙겠구나.',
+  '병': '앞에 나서서 이름을 걸 때 단가가 올라가지만, 버는 속도만큼 쓰는 속도도 빨라서 버는 달의 절반은 묶어 두면 되겠구나.',
+  '정': '깊이 판 만큼 단가로 돌아오는 쪽이라 아는 것이 한 겹 깊어질 때 시세를 따라가지 않고 값을 부를 수 있겠구나.',
+  '무': '한자리에 오래 붙어 있는 수입이 잘 안 흔들리지만, 새 길로 옮기는 데는 남보다 오래 걸리니 시간을 넉넉히 두면 되겠구나.',
+  '기': '남들이 놓친 작은 틈과 반복되는 작은 수입을 끝까지 챙겨 모으는 쪽이겠구나.',
+  '경': '결단이 빠른 만큼 돈이 빨리 오지만, 화가 오르면 그 속도 그대로 손실로 돌아오니 벌 때와 지킬 때를 갈라 두면 되겠구나.',
+  '신': '남들이 못 보는 차이를 먼저 읽는 눈이 값이 되는 쪽이라, 사는 쪽보다 고르는 쪽에 그 눈을 쓰면 되겠구나.',
+  '임': '사람과 정보가 오가는 길목을 잡을 때 규모가 커지는 쪽이라, 들어온 돈이 어디로 빠지는지만 살피면 물이 바다를 만들겠구나.',
+  '계': '남보다 반년 앞서 본 것을 남이 알아보는 모양으로 바꿀 때 돈이 되는 쪽이겠구나.'
+};
+
+const MONEY_PAIR = {
+  give: '네가 상대에게 밑천과 기회를 대 주고, 상대가 그것을 결과물로 바꾸는 구조라네. 둘이 힘을 합치면 아이디어가 빨리 현금이 되겠구나. 다만 들어온 돈을 누가 쥐느냐를 처음에 정하지 않으면, 네가 낸 밑천보다 상대가 받는 몫이 커 보여 서운해지겠네.',
+  receive: '상대가 너에게 밑천과 발판을 대 주고, 네가 그것을 키워 결과로 돌려주는 구조라네. 네가 판을 키우는 재주가 상대의 밑천과 만나면 혼자보다 크게 남겠구나. 다만 받은 밑천을 숫자로 적어 두지 않으면 나중에 마음이 어긋나겠네.',
+  hold: '네가 돈을 쥐고 방향을 정하며, 상대가 그 판에서 자기 몫을 만들어 가는 구조라네. 수입의 흐름을 네가 가장 잘 알게 되니 관리에는 강하겠구나. 다만 상대에게 몫과 결정권을 함께 나눠 주지 않으면 아무리 잘 벌어도 고마움이 남지 않겠네.',
+  press: '상대가 판과 기준을 쥐고, 네가 그 안에서 자기 몫을 만들어 가는 구조라네. 상대의 기준이 까다로울수록 너는 꼼꼼해지고 실력이 붙겠구나. 다만 몫과 조건을 말로 확인하지 않으면 수고가 당연하게 여겨지니, 시작할 때 숫자로 적어 두면 되겠네.',
+  same: '둘 다 같은 방식으로 돈을 버는 구조라네. 판단이 빠르고 말이 잘 통해 결정이 빨리 나겠구나. 다만 같은 곳을 함께 보다 보니 둘 다 놓치는 구멍도 같이 놓치게 되니, 큰 지출은 한 번은 제삼자에게 검토를 받으면 되겠네.'
+};
+
+const SYNERGY_BAND = {
+  S: '이 두 사람이 손을 잡으면 혼자일 때보다 판이 커지겠네. 다만 잘될 때일수록 돈 이야기를 미뤄 두지 말고 그 자리에서 숫자로 나눠 적어 두면 오래 가겠구나.',
+  A: '역할만 나누면 돈이 잘 따라오는 배치라네. 한쪽이 아이디어와 길을 내고 다른 쪽이 현실을 받치면 되겠구나.',
+  B: '버는 속도와 쓰는 속도가 다를 수 있으니, 들어온 돈의 일부는 무조건 묶어 두는 규칙을 하나 정하면 남겠네.',
+  C: '돈이 오가기보다 감정이 오가는 자리라네. 금액과 날짜를 적어 두는 습관 하나가 관계를 지키겠구나.',
+  D: '돈을 엮어 큰일을 벌이기보다 각자 살림을 지키는 편이 관계도 돈도 안전하겠네.'
+};
+
+const SYNERGY_CHECK = {
+  lover: [
+    ['생활비', '둘이 같이 쓰는 돈은 금액을 정해 두고, 한 달에 한 번은 통장을 같이 펼쳐 보게. 누가 더 냈는지보다 어디에 썼는지를 같이 보면 서운함이 줄겠네.'],
+    ['모임', '한쪽 부모님이나 친구를 만날 때 드는 비용은 먼저 말로 맞춰 두면 뒤에 다투지 않겠네.'],
+    ['기록', '빌려준 돈, 보태 준 돈은 금액과 날짜를 문자로 남겨 두면 기억이 달라도 싸우지 않겠네.']
+  ],
+  boss: [
+    ['단가', '한쪽이 만든 성과가 누구의 공적으로 기록되는지 확인해 보게. 인정이 사라지면 돈도 같이 사라지겠네.'],
+    ['비용', '같이 쓰는 비용의 한도와 결재선을 정해 두면 서로 조심할 일이 줄겠네.'],
+    ['기록', '일의 분장과 기한을 문서로 남기면 돈 문제가 생겼을 때 말이 편해지겠네.']
+  ],
+  family: [
+    ['고정비', '집안의 고정지출과 부양의 몫을 한 번은 종이에 나눠 적어 보게. 정해 두면 매달 같은 일로 다투지 않겠네.'],
+    ['보증', '보증과 빌려주기는 가족이라도 금액과 기한을 먼저 정하지 않으면 관계가 먼저 상하겠네.'],
+    ['서류', '상속과 증여 같은 문서는 감정이 앞서기 전에 전문가의 도움을 받아 정리하면 되겠네.']
+  ],
+  friend: [
+    ['지분', '동업 전에는 지분과 역할, 결정권을 문서로 적어 두게. 말로 한 약속은 서로 다르게 기억하겠네.'],
+    ['정산', '수익 배분의 날짜와 방식을 정해 두고, 어색한 돈 이야기를 미루지 않으면 관계가 오래 가겠네.'],
+    ['종료', '어느 쪽이 먼저 그만두겠다고 했을 때의 규칙까지 정해 두면 끝이 깔끔하겠네.']
+  ]
+};
+
+const Y2027_INTRO = '2027년은 정미(丁未)년이라네. 정화는 작지만 뚜렷한 불이고, 미토는 여름 끝의 흙이니, 한 해의 기운은 뜨겁게 타오르다가 흙에 가라앉아 결실로 남는 결이겠구나. 두 사람에게 이 해는 각자의 일간에 따라 받는 기운이 달라서, 같은 달에도 서로 다른 얼굴을 보게 되겠네.';
+
+const Y2027_LABELS = { '목': '표현·고백', '화': '자존심·경쟁', '토': '사람·의지', '금': '책임·부담', '수': '현실·약속' };
+
+const Y2027_REL_FOCUS = {
+  '목': '목 일간에게 2027년은 말과 표현이 밖으로 나가는 해라네. 마음에 있던 것을 꺼내 보이기 좋으니, 관계에서 고백이나 선전포고 같은 말이 힘을 얻겠구나. 다만 말에 비해 현실 조건이 뒤따라야 오래 가니, 약속은 말로만 남기지 말고 날짜로 적어 두면 되겠네.',
+  '화': '불 일간에게 2027년은 같은 불이 겹치는 해라네. 관계에서 자존심과 비교가 앞서기 쉬우니, 상대의 말 한마디에 누가 더 센지 겨루게 되겠구나. 그 열기를 일이나 결과물로 돌리면 관계의 다툼이 줄고 성과가 남겠네.',
+  '토': '흙 일간에게 2027년은 받쳐 주는 기운과 견주는 기운이 같이 드는 해라네. 사람들이 몰리고 의지할 것이 많아지는 대신, 누구에게 더 기대는지를 두고 마음이 흔들리기 쉽겠구나. 배움과 문서를 챙기면 마음이 가라앉겠네.',
+  '금': '쇠 일간에게 2027년은 책임이 먼저 오고 받쳐 주는 기운이 뒤따르는 해라네. 관계에서 부탁과 기대가 늘겠지만, 그것을 다 짊어지려 하면 지치니 조건을 적어 두고 받으면 되겠구나.',
+  '수': '물 일간에게 2027년은 돈과 책임이 함께 드는 해라네. 관계에서 현실 조건과 약속이 진짜로 눈에 들어오니, 사람을 고르고 관계를 정리하기 좋은 해이겠구나. 큰 결정은 서류와 숫자를 확인한 뒤에 하면 되겠네.'
+};
+
+const REL_PAIR_SHORT = { '비겁': '비교·자존심', '인성': '배움·보호', '식상': '표현·고백', '재성': '돈·약속', '관성': '책임·규제' };
+
+const PAIR_MONTH_ACTION = {
+  lover: {
+    good: [
+      '둘이 같이 움직이기 좋은 달이니, 미뤄 둔 약속 하나를 그 달에 잡아 보게.',
+      '마음이 통하는 날이 많은 달이라, 고백이나 화해 같은 말을 꺼내기에 좋겠네.',
+      '같이 무언가를 시작하기 좋은 달이라, 여행이나 계획 하나를 정해 보게.'
+    ],
+    mid: [
+      '각자 할 일에 집중하고 짧은 안부로 흐름만 이어 가면 충분하겠네.',
+      '욕심내지 말고 평소처럼 지내면 큰 흔들림은 없는 달이겠구나.'
+    ],
+    bad: [
+      '감정이 올라오기 쉬운 달이니, 큰 이야기는 하루 미루고 꺼내 보게.',
+      '서운한 말이 나오기 쉬운 달이라, 다투면 그날 밤에는 결론을 내지 않는 쪽이 낫겠네.',
+      '바쁘다는 핑계로 연락이 뜸해지기 쉬우니, 하루 한 줄만 남겨 두면 되겠네.'
+    ]
+  },
+  boss: {
+    good: [
+      '같이 성과를 내기 좋은 달이니, 새 업무나 제안을 그 달에 꺼내 보게.',
+      '위아래 호흡이 맞는 달이라, 미뤄 둔 보고와 협의를 그 달에 마무리하면 좋겠네.',
+      '단가 조율이나 계약을 정리하기 좋은 달이라, 조건을 적어 두고 움직이면 되겠네.'
+    ],
+    mid: [
+      '무리하지 말고 맡은 일의 진행만 공유해도 충분하겠구나.',
+      '새 일보다 하던 일을 정리하는 쪽이 편한 달이겠네.'
+    ],
+    bad: [
+      '보고와 확인이 어긋나기 쉬운 달이니, 숫자와 일정을 문서로 남겨 두게.',
+      '책임이 몰려 감정이 날카로워지기 쉬우니, 지시는 짧게, 확인은 한 번 더 하면 되겠네.',
+      '계약서와 조건을 다시 읽지 않고 넘기기 쉬운 달이라, 서명 전에 한 번 더 보면 되겠네.'
+    ]
+  },
+  family: {
+    good: [
+      '같이 식사하거나 자리를 만들어 정을 쌓기 좋은 달이겠구나.',
+      '오래 미뤄 둔 이야기를 꺼내 화해하기 좋은 달이니, 한 가지 일만 짧게 꺼내 보게.',
+      '집안의 일을 같이 정하기 좋은 달이라, 고정비나 일정을 함께 적어 보면 되겠네.'
+    ],
+    mid: [
+      '짧은 안부와 작은 부탁으로 가까이 두면 되겠네.',
+      '평소처럼 지내면 큰 마찰은 없는 달이겠구나.'
+    ],
+    bad: [
+      '옛 이야기가 나오기 쉬운 달이니, 지금 일 하나만 말하고 자리를 피하게.',
+      '잔소리가 길어지기 쉬우니, 바라는 것을 한 문장으로 줄여 말하면 되겠네.',
+      '서운함을 참았다가 한꺼번에 터뜨리기 쉬운 달이라, 그때그때 짧게 말해 두면 되겠네.'
+    ]
+  },
+  friend: {
+    good: [
+      '같이 일을 벌이거나 거래를 정리하기 좋은 달이니, 조건을 그 달에 적어 두게.',
+      '역할을 나눠 성과를 내기 좋은 달이라, 미뤄 둔 분업을 그 달에 정하면 되겠네.',
+      '새 거래나 소개가 들어오기 좋은 달이라, 기회를 기록해 두고 함께 보면 되겠네.'
+    ],
+    mid: [
+      '각자 벌인 일을 점검하고 필요한 것만 나누면 되겠구나.',
+      '새 약속보다 하던 일을 마무리하는 쪽이 편한 달이겠네.'
+    ],
+    bad: [
+      '돈과 역할이 어긋나기 쉬운 달이니, 새 약속은 미루고 기존 정산부터 확인하게.',
+      '한쪽이 더 챙겼다고 느끼기 쉬운 달이라, 지출 내역을 함께 펼쳐 보면 되겠네.',
+      '결정을 서두르다 조건을 놓치기 쉬우니, 중요 문서는 하루 미뤄 읽는 쪽이 낫겠네.'
+    ]
+  }
+};
+
+const PAIR_SPACE = {
+  '목': '산책길이나 나무가 많은 공원, 창가 자리처럼 초록이 보이는 곳에서 만나면 두 사람의 목 기운이 같이 자라겠네.',
+  '화': '햇빛 드는 창가나 밝은 카페, 저녁보다 낮에 만나는 자리가 두 사람의 화 기운을 북돋아 주겠네.',
+  '토': '집이나 일터의 가운데 자리, 조용히 밥을 먹을 수 있는 단정한 식당이 흙 기운을 가라앉혀 주겠네.',
+  '금': '정리된 공간이나 서쪽 방향의 자리, 말이 적고 조용한 곳에서 만나면 쇠 기운이 맑아지겠네.',
+  '수': '물가나 북쪽 방향, 조용한 모서리 자리에서 만나면 물 기운이 생각을 부드럽게 흘려보내겠네.'
+};
+
+const PAIR_HABIT = {
+  '목': '일주일에 한 번은 같이 산책하거나 초록 화분에 물을 주는 일을 함께 해 보게. 같은 것을 키우는 습관이 두 사람의 목 기운을 이어 주겠네.',
+  '화': '아침 해를 같이 십 분 쬐거나 저녁에 따뜻한 차를 함께 마시면 두 사람의 불이 고르게 타겠네.',
+  '토': '함께 따뜻한 밥을 먹고, 한 달에 한 번은 집안 물건을 같이 정리하면 흙 기운이 가라앉겠네.',
+  '금': '일주일에 한 번 같이 서랍이나 서류를 정리하고, 숨을 길게 내쉬는 호흡을 함께 하면 쇠 기운이 맑아지겠네.',
+  '수': '물을 자주 같이 마시고, 밤에 생각을 메모로 꺼내 나누면 물 기운이 고이지 않겠네.'
+};
+
+const PAIR_TALK_RITUAL = {
+  lover: '하루의 끝에 오늘 서운했던 것을 한 줄만 말하고, 상대는 변명하지 않고 "그랬구나" 하고 받아 주는 말 버릇이 이 관계의 부적이겠네.',
+  boss: '보고할 때는 결론 한 줄, 이유 한 줄, 다음 할 일 한 줄로 말하는 약속이 두 사람의 부적이겠네.',
+  family: '전화를 끊기 전에 "밥은 먹었어" 한마디를 먼저 꺼내는 것이 이 집안의 부적이겠네.',
+  friend: '돈 이야기가 나오면 그 자리에서 숫자와 날짜를 적어 서로 확인하는 말 버릇이 이 관계의 부적이겠네.'
+};
+
+const PAIR_AVOID = {
+  '목': '둘이 함께 있는 자리에서 환기를 미루고 방을 꽉 닫아 두면 목의 기운이 더 막히겠네.',
+  '화': '밤늦게 어두운 방에서 다투거나 해가 진 뒤 큰 결정을 하는 것이 두 사람의 화를 더 꺼 버리겠네.',
+  '토': '끼니를 거르고 싸늘한 방에서 오래 앉아 있는 것이 두 사람의 흙 기운을 더 식히겠네.',
+  '금': '말을 날카롭게 다듬거나 정리 안 된 서랍을 그대로 두는 것이 두 사람의 금을 더 세우겠네.',
+  '수': '밤새 깨어 있거나 차가운 바닥에 맨발로 오래 있는 것이 두 사람의 물을 더 흐리겠네.'
+};
+
+const PAIR_BLESSING = {
+  S: '이 두 사람은 타고난 결이 서로의 빈 곳을 채우는 드문 짝이네. 욕심내지 않고 지금처럼만 서로를 대하면 오래도록 곁을 지키겠구나.',
+  A: '한쪽이 채우고 한쪽이 받쳐 주는 인연이네. 고마움을 미루지 않고 말로 꺼내는 만큼 복이 커지겠구나.',
+  B: '속도가 다른 두 사람이 시간을 두고 맞춰 가는 인연이네. 서두르지 않으면 끝에는 단단한 결실이 남겠구나.',
+  C: '끌림과 부딪힘이 같이 오는 인연이네. 서로의 선을 지키는 만큼 정이 깊어지고, 선을 넘으면 상처가 남겠구나.',
+  D: '지금은 서로에게 벅찬 인연이네. 거리를 아는 것이 곧 정을 지키는 길이니, 욕심내지 않으면 다른 모양으로 오래 이어지겠구나.'
+};
+
+const PAIR_DO = {
+  lover: [
+    '상대가 최근에 좋아했던 것을 한 가지 적어 두고, 이번 주에 말로 꺼내 보게.',
+    '이번 주 만나는 날의 시간과 장소를 미리 정해 두면 서로 기다리는 수고가 줄겠네.',
+    '티가 나지 않는 서운함 하나를 오늘 짧게 말로 꺼내 보게.'
+  ],
+  boss: [
+    '이번 주에 맡을 일과 맡길 일을 한 줄씩 적어 서로 확인해 보게.',
+    '보고는 결론, 이유, 다음 할 일 세 줄로 맞춰 보게.',
+    '지난주에 고마웠던 일 하나를 그 자리에서 말로 꺼내 보게.'
+  ],
+  family: [
+    '이번 주에 안부 전화나 짧은 메시지 한 번을 먼저 꺼내 보게.',
+    '자주 다투는 주제 하나를 정해 이번 주에는 꺼내지 않기로 해 보게.',
+    '같이 먹을 시간 하나를 잡아 두면 말보다 먼저 마음이 풀리겠네.'
+  ],
+  friend: [
+    '같이 쓰는 돈이나 역할을 한 장에 적어 서로 확인해 보게.',
+    '이번 주에 미뤄 둔 정산이나 부탁을 그 자리에서 꺼내 보게.',
+    '서로의 몫을 한 번씩 바꿔 해 보면 상대의 수고를 알게 되겠네.'
+  ]
+};
+
+function compatThirdConflict(a, b, calc) {
+  const eA = a.ilganE, eB = b.ilganE, gA = a.an.gisin, gB = b.an.gisin;
+  if (eB === gA && eA === gB) return {
+    t: '서로가 서로의 기신 자리',
+    x: `상대의 일간 ${compatGa(eB)} 네 기신 자리에 들고, 네 일간 ${compatGa(eA)} 상대의 기신 자리에 드는 조합이겠네. 서로가 서로에게 부담이 되는 기운이라 가까울수록 단점이 크게 보이고, 사소한 말에도 예민해지겠구나. 이 관계는 가까이하기보다 둘 사이에 완충이 될 사람이나 공간을 두는 쪽이 오래 가겠네.`
+  };
+  if (eB === gA) return {
+    t: '상대가 내 기신 자리',
+    x: `상대의 일간 ${compatGa(eB)} 네 기신 자리에 드는 조합이겠네. 상대는 나쁜 사람이 아닌데 곁에 있으면 이상하게 네 기운이 소모되고 자신감이 깎이는 날이 있겠구나. 자주 붙어 있기보다 짧게 만나고, 그 자리에서 중요한 결정을 내리지 않는 쪽이 너를 지키겠네.`
+  };
+  if (eA === gB) return {
+    t: '내가 상대의 기신 자리',
+    x: `네 일간 ${compatGa(eA)} 상대의 기신 자리에 드는 조합이겠네. 네게는 평범한 표현도 상대에게는 부담으로 닿을 수 있어, 상대가 조용히 거리를 두면 너는 이유를 모른 채 답답하겠구나. 말의 양을 조금 줄이고 상대가 쉬는 시간을 배려하면 그 부담이 줄겠네.`
+  };
+  if (calc.balKey === 'bothStrong') return {
+    t: '둘 다 강해서 부딪히는 자리',
+    x: `두 사람 다 기운이 강해서 지지 않으려는 마음이 부딪히는 자리겠네. 서로가 맞는 말을 해도 말투에서 기세가 이겨 결론은 안 나고 감정만 남기 쉽겠구나. 한 번 다투면 "이번엔 내가 양보할게"를 번갈아 말하는 규칙 하나면 충분하겠네.`
+  };
+  if (calc.balKey === 'bothWeak') return {
+    t: '둘 다 얇아서 흔들리는 자리',
+    x: `두 사람 다 기운이 얇아서 서로에게 기대고 싶은 마음이 큰데, 둘 다 지치는 날이 겹치면 누구도 상대를 받쳐 주지 못하겠구나. 그런 날은 서로를 원망하기보다 각자 기운을 채우는 시간을 먼저 갖고, 그 뒤에 다시 이야기하면 훨씬 수월하겠네.`
+  };
+  let s = '두 사람 사이에 큰 기신이 부딪히는 자리는 아니니, 갈등은 기운보다 생활 습관과 말투에서 오는 쪽이겠네. ';
+  if (eB === a.an.yongsin || eB === a.an.huishin) {
+    s += `그래도 상대는 네게 필요한 ${a.an.yongsin} 기운을 일부 갖고 있어 기대를 걸 만하니, 기대만 하고 말하지 않으면 서운함이 쌓이겠네.`;
+  } else {
+    s += `상대의 일간이 네게 필요한 ${a.an.yongsin} 기운을 직접 채워 주지는 않으니, 상대에게 다 맞추기보다 네 몫은 스스로 채운다고 생각하면 편하겠네.`;
+  }
+  return { t: '기운보다 습관에서 오는 자리', x: s };
+}
+
+function compatConflictBlocks(a, b, calc) {
+  const blocks = [];
+  const seen = {};
+  if (calc.dayRel.key === 'clash') {
+    const k = compatClashName(a.dayBranch, b.dayBranch);
+    blocks.push(`<p><b class="lbl-bad">일지 충 — 생활 리듬이 부딪히는 자리.</b> 두 사람의 일지, ${compatGwa(a.dayBranch)} ${compatGa(b.dayBranch)} 부딪히고 있네. ${CLASH_BRANCH_TXT[k]}</p>`);
+    seen[k] = true;
+  }
+  if (calc.yearRel.key === 'clash') {
+    const k = compatClashName(a.yBranch, b.yBranch);
+    if (seen[k]) {
+      blocks.push(`<p><b class="lbl-bad">띠 충 — 타고난 배경이 부딪히는 자리.</b> 띠 ${compatGwa(a.yBranch)} ${b.yBranch}도 같은 결로 부딪히니, 자라 온 배경과 기본값이 정반대라 크게 다투기 전에 왜 그렇게 생각하는지를 먼저 들어 보면 부딪힘이 줄겠네.</p>`);
+    } else {
+      blocks.push(`<p><b class="lbl-bad">띠 충 — 타고난 배경이 부딪히는 자리.</b> 두 사람의 띠, ${compatGwa(a.yBranch)} ${compatGa(b.yBranch)} 부딪히고 있네. ${CLASH_BRANCH_TXT[k]}</p>`);
+      seen[k] = true;
+    }
+  }
+  if (!blocks.length) {
+    const keys = [calc.dayRel.key, calc.yearRel.key];
+    if (keys.includes('harm6') || keys.includes('trine')) {
+      blocks.push('<p><b class="lbl-good">큰 충은 없고 합이 있는 자리.</b> 두 사람의 띠와 일지에 부딪히는 충은 없네. 오히려 합하는 자리가 있어서 처음엔 금방 가까워지겠구나. 그런데 너무 빨리 가까워진 사이는 예의를 잃기 쉬우니, 서운한 말을 넘기지 않는 쪽이 오래 가겠네.</p>');
+    } else {
+      blocks.push('<p><b class="lbl-mid">큰 충은 없는 자리.</b> 두 사람의 띠와 일지에 크게 부딪히는 충은 없네. 큰 충돌보다는 사소한 온도 차이에서 서운함이 생기는 쪽이겠구나. 그 작은 서운함을 쌓지 않는 것이 이 관계의 큰 과제이겠네.</p>');
+    }
+  }
+  return blocks.join('');
+}
+
+function compat2027PairText(a, b, calc) {
+  const eA = a.ilganE, eB = b.ilganE;
+  const lead = `2027년에 네 쪽은 ${Y2027_LABELS[eA]}의 해, 상대 쪽은 ${Y2027_LABELS[eB]}의 해라네. `;
+  if (eA === eB) return lead + '둘이 같은 것을 보게 되니 서로 경쟁하기보다 한 방향으로 힘을 모으면 크게 남겠구나. 다만 같은 약점도 같이 드러나니, 한 달에 한 번은 서로의 진행을 점검하는 날을 정해 두면 되겠네.';
+  const t = {
+    give: '네가 먼저 말을 꺼내고 자리를 만들어 주기 좋은 해라네. 다만 네가 다 이끌면 정작 네 해가 비니, 올해는 역할을 반으로 나누는 쪽이 남겠구나.',
+    receive: '상대가 먼저 움직여 주는 해라네. 기다리기만 하지 말고 받은 만큼 네 몫도 챙겨 주면 관계가 균형을 잡겠구나.',
+    hold: '네가 방향과 조건을 쥐는 해라네. 상대에게 선택지를 나눠 주면 올해의 결정을 기분 좋게 받아들이겠구나.',
+    press: '상대의 기준이 올해 유난히 세게 느껴질 수 있겠네. 눌린다고 참지 말고 작은 것부터 그 자리에서 말로 꺼내면 오래 끌지 않겠구나.'
+  };
+  return lead + (t[calc.relKey] || t.give);
+}
+
+function compatAvoidExtra(a, b) {
+  const parts = [];
+  if (b.an.strongest === a.an.gisin) parts.push(`상대에게 넘치는 ${b.an.strongest} 기운은 네게 기신이라, 그 기운을 같이 키우는 자리와 분위기는 피하는 쪽이 낫겠네.`);
+  if (a.an.strongest === b.an.gisin) parts.push(`네게 넘치는 ${a.an.strongest} 기운은 상대에게 기신이라, 그 기운을 부추기는 말과 행동은 줄이면 되겠네.`);
+  return parts.join(' ');
+}
+
+function compatMonthRows(a, b, rel) {
+  const rows = [];
+  const good = [], bad = [];
+  let mi = 0;
+  MONTHS_2027.forEach(mo => {
+    if (mo.ym.slice(0, 4) !== '2027') return;
+    const bi = BRANCH_K.indexOf(mo.b);
+    const bE = BRANCH_E[bi];
+    const relA = relOf(bE, a.ilganE), relB = relOf(bE, b.ilganE);
+    const clashA = BRANCH_CLASH[a.dayBranch] === mo.b, clashB = BRANCH_CLASH[b.dayBranch] === mo.b;
+    const clashYA = BRANCH_CLASH[a.yBranch] === mo.b, clashYB = BRANCH_CLASH[b.yBranch] === mo.b;
+    let sc = 0;
+    [relA, relB].forEach(r => { if (r === '재성' || r === '식상') sc += 1; else if (r === '관성') sc -= 1; });
+    if (clashA || clashB) sc -= 1;
+    let status, cls, statusKey;
+    if (sc >= 2) { status = '기회'; cls = 'lbl-good'; statusKey = 'good'; }
+    else if (sc <= -1) { status = '조심'; cls = 'lbl-bad'; statusKey = 'bad'; }
+    else { status = '무난'; cls = 'lbl-mid'; statusKey = 'mid'; }
+    const mlab = Number(mo.ym.slice(5)) + '월';
+    if (statusKey === 'good') good.push(mlab);
+    if (statusKey === 'bad') bad.push(mlab);
+    const arr = PAIR_MONTH_ACTION[rel][statusKey];
+    const advice = arr[mi % arr.length];
+    let clashNote = '';
+    if (clashA) clashNote += ' · 네 일지와 부딪힘';
+    if (clashB) clashNote += ' · 상대 일지와 부딪힘';
+    if (!clashA && !clashB && clashYA) clashNote += ' · 네 띠와 부딪힘';
+    if (!clashA && !clashB && !clashYA && clashYB) clashNote += ' · 상대 띠와 부딪힘';
+    rows.push(`<tr class="mhead"><td class="mm">${mlab}</td><td class="ml">${mo.b}</td><td><span class="${cls}">${status}</span> · ${mo.note}${clashNote}</td></tr><tr class="mpay"><td colspan="3"><span class="mreal">네 쪽 ${REL_PAIR_SHORT[relA]} · 상대 쪽 ${REL_PAIR_SHORT[relB]} — ${advice}</span></td></tr>`);
+    mi++;
+  });
+  return { rows: rows.join(''), good, bad };
+}
+
+/* =========================================================
+   궁합 화면
+   ========================================================= */
+function setCompatRel(btn, t) {
+  compatRel = t;
+  document.querySelectorAll('#panel-compat .pill').forEach(p => p.classList.remove('on'));
+  if (btn) btn.classList.add('on');
+}
+
+function onCompatBirth(who) {
+  const el = document.getElementById('c-' + who + '-date');
+  if (!el) return;
+  const next = formatBirth(el.value);
+  if (el.value !== next) {
+    const atEnd = el.selectionStart === undefined || el.selectionStart === null || el.selectionStart >= el.value.length;
+    el.value = next;
+    if (atEnd && el.setSelectionRange) { try { el.setSelectionRange(next.length, next.length); } catch (err) {} }
+  }
+  const msg = document.getElementById('c-' + who + '-date-msg');
+  if (msg) { msg.textContent = ''; msg.classList.remove('show'); }
+}
+
+function onCompatBirthBlur(who) {
+  const el = document.getElementById('c-' + who + '-date');
+  if (!el) return;
+  const raw = String(el.value || '').trim();
+  el.value = formatBirth(raw);
+  const msg = document.getElementById('c-' + who + '-date-msg');
+  if (!msg) return;
+  msg.textContent = raw ? birthError(raw) : '';
+  msg.classList.toggle('show', !!msg.textContent);
+}
+
+function renderCompatFree(ctx) {
+  const { a, b, rel, calc } = ctx;
+  const type = COMPAT_REL_TYPES[rel];
+  const band = calc.band;
+  const aName = a.name || '내 쪽';
+  const bName = b.name || '상대 쪽';
+  document.getElementById('cr-title').textContent = `${aName} × ${bName}`;
+
+  const eA = a.ilganE, eB = b.ilganE;
+  const pct = (ch, e) => Math.round((ch.counts[e] / ch.an.total) * 100);
+  const spouse = ch => `${ch.dayBranch}(${BRANCH_H[BRANCH_K.indexOf(ch.dayBranch)]}) · ${BRANCH_SPOUSE[ch.dayBranch].kw}`;
+  const row = (k, va, vb) => `<div class="ct-k">${k}</div><div class="ct-v">${compatEsc(va)}</div><div class="ct-v">${compatEsc(vb)}</div>`;
+
+  document.getElementById('cr-free').innerHTML = `
+    <div class="freehead">무료로 짚어 주는 것 · 여기까지는 거저라네</div>
+    <div class="score-wrap">
+      <div class="score-ring" style="background:conic-gradient(var(--gold) ${Math.round(calc.score * 3.6)}deg, rgba(211,172,95,0.14) 0deg);">
+        <div class="score-ring-in"><b>${calc.score}</b><span>점</span></div>
+      </div>
+      <div class="score-side">
+        <div class="score-grade">${band.name}</div>
+        <div class="score-line">${REL_SUMMARY[rel][band.key]}</div>
+      </div>
+    </div>
+    <div class="cap">${type.name} 궁합 · 일간의 오행과 띠(년지), 일지(배우자궁), 기운의 강약과 필요한 오행을 견준 점수라네</div>
+    <div class="cmp-table">
+      <div class="ct-k">구분</div>
+      <div class="ct-h">${compatEsc(aName)}</div>
+      <div class="ct-h">${compatEsc(bName)}</div>
+      ${row('일간', `${a.ilgan}${eA} · ${OEHENG[eA].name}`, `${b.ilgan}${eB} · ${OEHENG[eB].name}`)}
+      ${row('띠 · 년지', `${a.zodiac.emoji} ${a.zodiac.name} · ${a.year}`, `${b.zodiac.emoji} ${b.zodiac.name} · ${b.year}`)}
+      ${row('기운', `${a.an.strength} ${a.an.ratio}%`, `${b.an.strength} ${b.an.ratio}%`)}
+      ${row('두꺼운 오행', `${a.an.strongest} ${pct(a, a.an.strongest)}%`, `${b.an.strongest} ${pct(b, b.an.strongest)}%`)}
+      ${row('얇은 오행', `${a.an.weakest} ${pct(a, a.an.weakest)}%`, `${b.an.weakest} ${pct(b, b.an.weakest)}%`)}
+      ${row('필요한 오행', `${a.an.yongsin} · ${OEHENG[a.an.yongsin].name}`, `${b.an.yongsin} · ${OEHENG[b.an.yongsin].name}`)}
+      ${row('일지 · 배우자궁', spouse(a), spouse(b))}
+    </div>
+    <div class="fh">一. 두 사람의 기운 차이</div>
+    <p>${compatEGapText(a, b, calc.relKey)}</p>
+    <p>${compatBalText(a, b, calc.balKey)}</p>
+    <p>${compatSupplyText(a, b)}</p>
+    <div class="fh">二. 지금 당장 쓸 수 있는 것</div>
+    ${realBox('대화·거리감 팁', [['대화', TALK_TIP[rel][calc.relKey]], ['거리', SPACE_TIP[rel][compatBranchBucket(calc)]]])}
+    <div class="teaser">
+      <b>여기까지가 거저라네.</b> 궁합은 점수보다 그 다음이 진짜이지 — 이 관계에서 둘이 어디서 부딪히는지, 그 자리에서 무슨 말을 꺼내야 하는지, 둘이 힘을 합치면 돈이 어디로 흐르는지, 2027년 어느 달에 가까워지고 어느 달에 조심해야 하는지. 아래 다섯 장에 다 써 두었네.
+    </div>
+  `;
+}
+
+function runCompat() {
+  const setMsg = (who, text) => {
+    const el = document.getElementById('c-' + who + '-date-msg');
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('show', !!text);
+  };
+  const aDateEl = document.getElementById('c-a-date');
+  const bDateEl = document.getElementById('c-b-date');
+  const aRaw = aDateEl.value, bRaw = bDateEl.value;
+  const aErr = birthError(aRaw), bErr = birthError(bRaw);
+  if (aErr) setMsg('a', aErr);
+  if (bErr) setMsg('b', bErr);
+  if (aErr || bErr) { lastCompat = null; return; }
+  const aB = parseBirth(aRaw), bB = parseBirth(bRaw);
+  aDateEl.value = aB.y + '.' + pad2(aB.m) + '.' + pad2(aB.d);
+  bDateEl.value = bB.y + '.' + pad2(bB.m) + '.' + pad2(bB.d);
+  setMsg('a', ''); setMsg('b', '');
+  const aHr = parseInt(document.getElementById('c-a-hour').value, 10);
+  const bHr = parseInt(document.getElementById('c-b-hour').value, 10);
+  const a = buildCompatChart((document.getElementById('c-a-name').value || '').trim(), aB.y, aB.m, aB.d, aHr);
+  const b = buildCompatChart((document.getElementById('c-b-name').value || '').trim(), bB.y, bB.m, bB.d, bHr);
+  const calc = calcCompat(a, b);
+  lastCompat = { a, b, rel: compatRel, calc };
+  renderCompatFree(lastCompat);
+  document.getElementById('compat-paywall').classList.remove('hidden');
+  document.getElementById('compat-full').classList.add('hidden');
+  const codeInp = document.getElementById('compat-code');
+  if (codeInp) codeInp.value = '';
+  const codeMsg = document.getElementById('compat-code-msg');
+  if (codeMsg) codeMsg.textContent = '';
+  document.getElementById('compat-result').classList.remove('hidden');
+  const res = document.getElementById('compat-result');
+  if (res && res.scrollIntoView) { try { res.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+}
+
+function unlockCompatDemo() {
+  if (!lastCompat) return false;
+  document.getElementById('compat-paywall').classList.add('hidden');
+  renderCompatFull(lastCompat);
+  document.getElementById('compat-full').classList.remove('hidden');
+  const full = document.getElementById('compat-full');
+  if (full && full.scrollIntoView) { try { full.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+  return true;
+}
+
+function renderCompatFull(ctx) {
+  const { a, b, rel, calc } = ctx;
+  const type = COMPAT_REL_TYPES[rel];
+  const bandKey = calc.band.key;
+  const aName = a.name ? compatEsc(a.name) : '네 쪽';
+  const bName = b.name ? compatEsc(b.name) : '상대 쪽';
+  const sameIlgan = a.ilgan === b.ilgan;
+  const sameElem = a.ilganE === b.ilganE;
+  const c3 = compatThirdConflict(a, b, calc);
+  const mr = compatMonthRows(a, b, rel);
+  const goodTxt = mr.good.length ? [...new Set(mr.good)].join(', ') : '따로 없으니 해 전체를 고르게 가져가면 되겠네';
+  const badTxt = mr.bad.length ? [...new Set(mr.bad)].join(', ') : '따로 없으니 큰 손실은 없겠네';
+  const bridgeE = calc.bridgeE;
+  const bridgeEl = OEHENG[bridgeE];
+  const avoidExtra = compatAvoidExtra(a, b);
+
+  document.getElementById('compat-full').innerHTML = `
+    <div class="unlocked-note">부적이 풀렸네 · ${type.name} 궁합 다섯 장 전체</div>
+
+    <div class="report-sec">
+      <h4>一. 관계 유형별 심화 풀이 — ${type.name}</h4>
+      <p>${REL_DEEP_INTRO[rel]}</p>
+      <p>${compatERelDeep(a, b, calc.relKey)}</p>
+      ${sameIlgan ? `<p><b style="color:var(--gold-lt)">두 사람 모두</b> — ${ILGAN_PAIR_STYLE[a.ilgan]}</p>` : `<p><b style="color:var(--gold-lt)">${aName} 쪽</b> — ${ILGAN_PAIR_STYLE[a.ilgan]}</p>
+      <p><b style="color:var(--gold-lt)">${bName} 쪽</b> — ${ILGAN_PAIR_STYLE[b.ilgan]}</p>`}
+      <p>${REL_BAND_DEEP[rel][bandKey]}</p>
+    </div>
+
+    <div class="report-sec">
+      <h4>二. 갈등 포인트와 현실 대처법</h4>
+      ${compatConflictBlocks(a, b, calc)}
+      <p><b class="lbl-bad">${PAIR_CONFLICT_TITLE[calc.relKey]}.</b> ${PAIR_CONFLICT[calc.relKey]}</p>
+      <p><b class="lbl-bad">${c3.t}.</b> ${c3.x}</p>
+      <p><b style="color:var(--gold-lt)">부딪혔을 때의 현실 대처.</b> ${PAIR_COPE[rel][0]} ${PAIR_COPE[rel][1]}</p>
+      <div class="checklist">
+        <div class="ck"><b>1</b><span>${PAIR_DO[rel][0]}</span></div>
+        <div class="ck"><b>2</b><span>${PAIR_DO[rel][1]}</span></div>
+        <div class="ck"><b>3</b><span>${PAIR_DO[rel][2]}</span></div>
+      </div>
+    </div>
+
+    <div class="report-sec">
+      <h4>三. 재물·일 시너지 — 둘이 만지면 돈이 어디로 흐르는지</h4>
+      <p>${SYNERGY_INTRO[rel]}</p>
+      ${sameIlgan ? `<p><b style="color:var(--gold-lt)">두 사람 모두 돈버릇</b> — ${MONEY_STYLE[a.ilgan]}</p>` : `<p><b style="color:var(--gold-lt)">${aName} 쪽 돈버릇</b> — ${MONEY_STYLE[a.ilgan]}</p>
+      <p><b style="color:var(--gold-lt)">${bName} 쪽 돈버릇</b> — ${MONEY_STYLE[b.ilgan]}</p>`}
+      <p>${MONEY_PAIR[calc.relKey]}</p>
+      <p>${SYNERGY_BAND[bandKey]}</p>
+      ${realBox('둘이 돈과 일에서 확인할 것', SYNERGY_CHECK[rel].map(r => [r[0], r[1]]))}
+    </div>
+
+    <div class="report-sec">
+      <h4>四. 2027 정미년 — 두 사람의 관계 흐름</h4>
+      <p>${Y2027_INTRO}</p>
+      ${sameElem ? `<p><b style="color:var(--gold-lt)">두 사람 모두</b> — ${Y2027_REL_FOCUS[a.ilganE]}</p>` : `<p><b style="color:var(--gold-lt)">${aName} 쪽</b> — ${Y2027_REL_FOCUS[a.ilganE]}</p>
+      <p><b style="color:var(--gold-lt)">${bName} 쪽</b> — ${Y2027_REL_FOCUS[b.ilganE]}</p>`}
+      <p>${compat2027PairText(a, b, calc)}</p>
+      <p>두 사람이 힘을 합치기 좋은 달은 <b class="lbl-good">${goodTxt}</b>이고, 말을 아끼는 쪽이 나은 달은 <b class="lbl-bad">${badTxt}</b>이겠네. 아래 표에 달마다 두 사람에게 오는 결을 적어 두었으니, 그 달이 오기 전에 미리 읽어 두면 되겠구나.</p>
+      <table class="mtable">${mr.rows}</table>
+      <p style="margin-top:12px;font-size:16px;color:#b6a992;">표의 굵은 글씨는 그 달의 길흉이고, 이어지는 문장이 두 사람이 그 달에 실제로 손을 움직일 일이네. 기회 달에는 함께 약속을 잡고, 조심 달에는 말을 반 박자 늦춰 꺼내면 되겠구나.</p>
+    </div>
+
+    <div class="report-sec">
+      <h4>五. 월하선녀 1:1 궁합 비방 — 둘이 같이 채우는 것</h4>
+      <p>두 사람의 팔자를 겹쳐 보면 같이 채워야 할 기운은 <b style="color:${E_COLORS[bridgeE]}">${bridgeE} · ${bridgeEl.name}</b> 기운이겠네. 이 기운을 둘 사이에 먼저 놓아 두면 막히던 말이 트이고 서운함이 덜 쌓이겠구나. 아래 네 가지는 월하선녀가 이 두 사람에게만 내리는 비방이네.</p>
+      <div class="luckgrid">
+        <div class="luckcell"><div class="lk">둘의 행운의 색</div><div class="lv">${bridgeEl.color}</div></div>
+        <div class="luckcell"><div class="lk">같이 가는 방향</div><div class="lv">${bridgeEl.dir}</div></div>
+        <div class="luckcell"><div class="lk">둘의 행운의 숫자</div><div class="lv">${bridgeEl.num}</div></div>
+        <div class="luckcell"><div class="lk">같이 채울 오행</div><div class="lv">${bridgeE} · ${bridgeEl.name}</div></div>
+      </div>
+      ${realBox('둘이 같이 채울 것', [['자리', PAIR_SPACE[bridgeE]], ['물건', BIBANG[bridgeE].item], ['습관', PAIR_HABIT[bridgeE]], ['말', PAIR_TALK_RITUAL[rel]]])}
+      <p><b style="color:var(--fire)">둘 다 피할 것.</b> ${PAIR_AVOID[bridgeE]}${avoidExtra ? ' ' + avoidExtra : ''}</p>
+      <p><b style="color:var(--gold-lt)">월하선녀 한 줄.</b> ${PAIR_BLESSING[bandKey]}</p>
+    </div>
+
+    <div class="unlocked-note">궁합은 여기까지라네 · 사람은 기운보다 말이 먼저 고치니</div>
   `;
 }
 
