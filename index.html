@@ -524,35 +524,45 @@
   .deck {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 7px;
+    gap: 8px;
     margin: 12px 0 4px;
+    perspective: 900px;
   }
-  .t-card-back {
+  .t-card {
     position: relative;
-    aspect-ratio: 2 / 3.05;
-    border-radius: 4px;
-    background:
-      repeating-linear-gradient(45deg, rgba(211,172,95,0.05) 0 4px, transparent 4px 8px),
-      linear-gradient(160deg, #3a1210, #120b12);
-    border: 1px solid rgba(211,172,95,0.45);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    color: rgba(243,221,164,0.55);
+    aspect-ratio: 2 / 3;
+    border-radius: 5px;
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    box-shadow: inset 0 0 0 2px rgba(6,5,9,0.7), inset 0 0 0 3px rgba(211,172,95,0.18);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 3px 9px rgba(0,0,0,0.5);
   }
-  .t-card-back.picked {
-    transform: translateY(-6px);
-    border-color: var(--gold-lt);
-    box-shadow: 0 0 15px rgba(224,75,58,0.5), inset 0 0 0 2px rgba(6,5,9,0.7), inset 0 0 0 3px rgba(211,172,95,0.3);
-    background:
-      repeating-linear-gradient(45deg, rgba(211,172,95,0.09) 0 4px, transparent 4px 8px),
-      linear-gradient(160deg, #6b1f16, #1d0e12);
-    color: var(--gold-lt);
+  .t-card-inner {
+    position: absolute;
+    inset: 0;
+    border-radius: 5px;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.25, 1);
   }
+  .t-card.picked {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(224,75,58,0.55);
+  }
+  .t-card.picked .t-card-inner { transform: rotateY(180deg); }
+  .t-card:not(.picked):active .t-card-inner { transform: scale(0.95); }
+  .t-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid rgba(211,172,95,0.55);
+    background: #0b0a10;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .t-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .t-face-front { transform: rotateY(180deg); }
+  .t-face-front img.rev { transform: rotate(180deg); }
   .tarot-slots {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -563,21 +573,86 @@
     background: rgba(6,6,10,0.72);
     border: 1px solid rgba(211,172,95,0.24);
     border-radius: 4px;
-    padding: 12px 5px;
+    padding: 10px 5px 9px;
     text-align: center;
-    min-height: 152px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    gap: 1px;
+    gap: 2px;
   }
   .slot .s-tag { font-size: 13px; color: var(--gold); font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; }
-  .slot .s-emoji { font-size: 25px; margin: 3px 0; }
+  .slot .s-card {
+    position: relative;
+    width: 76%;
+    max-width: 108px;
+    aspect-ratio: 2 / 3;
+    margin: 5px 0 3px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(211,172,95,0.62);
+    background: #0b0a10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.55), 0 0 11px rgba(211,172,95,0.16);
+  }
+  .slot .s-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slot .s-card img.rev { transform: rotate(180deg); }
+  .slot .s-card.empty { box-shadow: none; border-color: rgba(211,172,95,0.28); }
+  .slot .s-card.empty img { opacity: 0.42; }
+  .slot .s-badge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2px 0 3px;
+    background: rgba(122,22,17,0.9);
+    color: #ffe6d2;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+  }
   .slot .s-name { font-size: 14px; font-weight: 700; color: #fbf3e3; line-height: 1.35; }
-  .slot .s-dir { font-size: 13px; margin-top: 2px; }
+  .slot .s-name.none { color: #8f8577; font-weight: 600; }
+  .slot .s-dir { font-size: 13px; margin-top: 1px; }
   .dir-up { color: var(--wood); font-weight: 700; }
   .dir-rev { color: var(--fire); font-weight: 700; }
+
+  /* 결과 화면 카드 일러스트 (금박 테두리 카드) */
+  .res-hero { display: flex; align-items: center; gap: 13px; margin: 0 0 13px; }
+  .res-card {
+    position: relative;
+    flex: 0 0 auto;
+    width: 108px;
+    aspect-ratio: 2 / 3;
+    padding: 3px;
+    border-radius: 6px;
+    background: linear-gradient(160deg, #e6c47c 0%, #9a6a26 40%, #d3ac5f 72%, #8a5b1f 100%);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.55), 0 0 14px rgba(211,172,95,0.2);
+  }
+  .res-card .rc-in { position: relative; width: 100%; height: 100%; border-radius: 3px; overflow: hidden; background: #0b0a10; }
+  .res-card img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .res-card.rev img { transform: rotate(180deg); }
+  .res-card .rc-badge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2px 0 3px;
+    background: rgba(122,22,17,0.9);
+    color: #ffe6d2;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+  }
+  .res-info { min-width: 0; flex: 1 1 auto; }
+  .res-info .ri-no { font-size: 13px; color: var(--gold); font-weight: 700; letter-spacing: 0.01em; line-height: 1.4; }
+  .res-info .ri-name { font-family: Hahmlet, Pretendard, serif; font-size: 21px; font-weight: 800; color: #fbf3e3; line-height: 1.3; margin: 2px 0 4px; }
+  .res-info .ri-kw { font-size: 14.5px; color: #cfc3ae; line-height: 1.55; word-break: keep-all; }
+  .res-info .ri-dir { display: inline-block; margin-top: 7px; padding: 2px 9px 3px; border-radius: 3px; border: 1px solid currentColor; font-size: 13px; line-height: 1.4; }
+  .res-hero.compact { gap: 11px; margin: 4px 0 12px; padding: 9px 10px; background: rgba(6,6,10,0.5); border: 1px solid rgba(211,172,95,0.2); border-radius: 5px; }
+  .res-hero.compact .res-card { width: 86px; }
+  .res-hero.compact .res-info .ri-name { font-size: 19px; }
 
   .cardline { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; padding-bottom: 9px; border-bottom: 1px dotted rgba(211,172,95,0.22); }
   .cardline .ce { font-size: 28px; line-height: 1; }
@@ -845,9 +920,9 @@
       <div class="deck" id="tarot-deck"></div>
 
       <div class="tarot-slots" id="tarot-slots">
-        <div class="slot"><span class="s-tag">1 · 지금 내 앞</span><span class="s-emoji">🕯️</span><span class="s-name">미선택</span></div>
-        <div class="slot"><span class="s-tag">2 · 숨은 흐름</span><span class="s-emoji">🕯️</span><span class="s-name">미선택</span></div>
-        <div class="slot"><span class="s-tag">3 · 신의 조언</span><span class="s-emoji">🕯️</span><span class="s-name">미선택</span></div>
+        <div class="slot"><span class="s-tag">1 · 지금 내 앞</span><div class="s-card empty"><img src="tarot-back.jpg" alt=""></div><span class="s-name none">미선택</span></div>
+        <div class="slot"><span class="s-tag">2 · 숨은 흐름</span><div class="s-card empty"><img src="tarot-back.jpg" alt=""></div><span class="s-name none">미선택</span></div>
+        <div class="slot"><span class="s-tag">3 · 신의 조언</span><div class="s-card empty"><img src="tarot-back.jpg" alt=""></div><span class="s-name none">미선택</span></div>
       </div>
       <button class="btn-demo" style="margin-top:10px;" onclick="resetTarot()">🔄 패 다시 섞기</button>
     </div>
@@ -3173,6 +3248,29 @@ function dirMark(rev) {
   return rev ? '<span class="dir-rev">역방향</span>' : '<span class="dir-up">정방향</span>';
 }
 
+function tarotImgSrc(no) {
+  return 'tarot-' + String(no).padStart(2, '0') + '.jpg';
+}
+
+function slotCardHtml(p, label, empty) {
+  if (empty) {
+    return `<div class="slot"><span class="s-tag">${label}</span><div class="s-card empty"><img src="tarot-back.jpg" alt=""></div><span class="s-name none">미선택</span></div>`;
+  }
+  return `<div class="slot"><span class="s-tag">${label}</span><div class="s-card"><img src="${tarotImgSrc(p.card.no)}" alt="${p.card.name}" class="${p.rev ? 'rev' : ''}">${p.rev ? '<span class="s-badge">역방향</span>' : ''}</div><span class="s-name">${p.card.name}</span><span class="s-dir">${p.rev ? '역방향' : '정방향'}</span></div>`;
+}
+
+function tarotArtHtml(p, label, compact) {
+  return `<div class="res-hero${compact ? ' compact' : ''}">
+      <div class="res-card${p.rev ? ' rev' : ''}"><div class="rc-in"><img src="${tarotImgSrc(p.card.no)}" alt="${p.card.name} 타로카드">${p.rev ? '<div class="rc-badge">역방향</div>' : ''}</div></div>
+      <div class="res-info">
+        <div class="ri-no">${label || ''}</div>
+        <div class="ri-name">${p.card.name}</div>
+        <div class="ri-kw">${p.card.kw}</div>
+        <span class="ri-dir ${p.rev ? 'dir-rev' : 'dir-up'}">${p.rev ? '역방향' : '정방향'}</span>
+      </div>
+    </div>`;
+}
+
 function setTopic(btn, t) {
   tarotTopic = t;
   document.querySelectorAll('#panel-tarot .pill').forEach(p => p.classList.remove('on'));
@@ -3187,9 +3285,9 @@ function resetTarot() {
   const pc = document.getElementById('pick-count');
   if (pc) pc.textContent = '0 / 3';
   const deck = document.getElementById('tarot-deck');
-  if (deck) deck.innerHTML = shuffledTarot.map((_, i) => `<div class="t-card-back" id="tc-${i}" onclick="pickCard(${i})">✦</div>`).join('');
+  if (deck) deck.innerHTML = shuffledTarot.map((p, i) => `<div class="t-card" id="tc-${i}" onclick="pickCard(${i})"><div class="t-card-inner"><div class="t-face t-face-back"><img src="tarot-back.jpg" alt=""></div><div class="t-face t-face-front"><img src="${tarotImgSrc(p.card.no)}" alt="${p.card.name}" class="${p.rev ? 'rev' : ''}"></div></div></div>`).join('');
   const slots = document.getElementById('tarot-slots');
-  if (slots) slots.innerHTML = SLOT_LABELS.map(l => `<div class="slot"><span class="s-tag">${l}</span><span class="s-emoji">🕯️</span><span class="s-name">미선택</span></div>`).join('');
+  if (slots) slots.innerHTML = SLOT_LABELS.map(l => slotCardHtml(null, l, true)).join('');
   const tr = document.getElementById('tarot-result');
   if (tr) tr.classList.add('hidden');
 }
@@ -3204,9 +3302,9 @@ function pickCard(idx) {
   document.getElementById('tarot-slots').innerHTML = SLOT_LABELS.map((l, i) => {
     if (i < pickedIndices.length) {
       const p = shuffledTarot[pickedIndices[i]];
-      return `<div class="slot"><span class="s-tag">${l}</span><span class="s-emoji">${p.card.e}</span><span class="s-name">${p.card.name}</span><span class="s-dir">${p.rev ? '역방향' : '정방향'}</span></div>`;
+      return slotCardHtml(p, l, false);
     }
-    return `<div class="slot"><span class="s-tag">${l}</span><span class="s-emoji">🕯️</span><span class="s-name">미선택</span></div>`;
+    return slotCardHtml(null, l, true);
   }).join('');
 
   if (pickedIndices.length === 3) {
@@ -3244,6 +3342,7 @@ function renderTarotFree() {
 
   document.getElementById('t-free').innerHTML = `
     <div class="freehead">첫 장은 무료로 먼저 짚어 드리는 핵심</div>
+    ${tarotArtHtml(p, '1번 패 · 지금 내 앞', false)}
     <div class="sumcard">
       <div class="sumrow"><span>1번 패 · 지금 내 앞</span><b>${p.card.e} ${p.card.name}</b></div>
       <div class="sumrow"><span>방향</span><b>${dirMark(p.rev)}</b></div>
@@ -3392,6 +3491,7 @@ function renderTarotFull() {
     </div>
 
     ${readingSec(1, `지금 내 앞 — ${p1.card.e} ${p1.card.name} (${dirTxt(p1)})`, [
+      { html: tarotArtHtml(p1, '1번 패 · 지금 내 앞', true) },
       '첫 장은 무료로 다 보여 드렸어요. 여기서부터는 그 첫 장이 이 자리에서 본인에게 무엇을 하라고 하는지, 지금 손을 대야 할 것과 미뤄 둘 것만 적어 둘게요.',
       { label: '지금 이 자리에서 할 것', text: d1.act },
       { label: '<span style="color:var(--fire)">미뤄 둘 것</span>', text: d1.avoid },
@@ -3399,6 +3499,7 @@ function renderTarotFull() {
     ])}
 
     ${readingSec(2, `숨은 변수 — ${p2.card.e} ${p2.card.name} (${dirTxt(p2)})`, [
+      { html: tarotArtHtml(p2, '2번 패 · 숨은 흐름', true) },
       d2.hid,
       topicText(d2, tarotTopic, 0),
       d2.miss,
@@ -3406,6 +3507,7 @@ function renderTarotFull() {
     ])}
 
     ${readingSec(3, `앞으로의 선택 — ${p3.card.e} ${p3.card.name} (${dirTxt(p3)})`, [
+      { html: tarotArtHtml(p3, '3번 패 · 신의 조언', true) },
       { label: '신이 고르는 쪽', text: d3.act },
       { label: '<span style="color:var(--fire)">신이 피하라는 쪽</span>', text: d3.avoid },
       topicText(d3, tarotTopic, 0),
