@@ -753,9 +753,9 @@
         <div class="field">
           <label for="s-date">생년월일 (양력)</label>
           <input id="s-date" type="text" inputmode="numeric" pattern="[0-9]*"
-                 placeholder="예: 19911121" autocomplete="bday" value=""
+                 placeholder="예: 19950515" autocomplete="bday" value=""
                  oninput="onBirthInput()" onblur="onBirthBlur()">
-          <div class="hint">숫자 8자리만 입력하세요 · 예) 19911121</div>
+          <div class="hint">숫자 8자리만 입력하세요 · 예) 19950515</div>
           <div id="s-date-msg" class="field-msg"></div>
         </div>
         <div class="field">
@@ -903,9 +903,9 @@
         <div class="field">
           <label for="c-a-date">내 생년월일 (양력)</label>
           <input id="c-a-date" type="text" inputmode="numeric" pattern="[0-9]*"
-                 placeholder="예: 19911121" autocomplete="bday" value=""
+                 placeholder="예: 19950515" autocomplete="bday" value=""
                  oninput="onCompatBirth('a')" onblur="onCompatBirthBlur('a')">
-          <div class="hint">숫자 8자리만 입력하세요 · 예) 19911121</div>
+          <div class="hint">숫자 8자리만 입력하세요 · 예) 19950515</div>
           <div id="c-a-date-msg" class="field-msg"></div>
         </div>
         <div class="field">
@@ -937,9 +937,9 @@
         <div class="field">
           <label for="c-b-date">상대 생년월일 (양력)</label>
           <input id="c-b-date" type="text" inputmode="numeric" pattern="[0-9]*"
-                 placeholder="예: 19911121" autocomplete="bday" value=""
+                 placeholder="예: 19950515" autocomplete="bday" value=""
                  oninput="onCompatBirth('b')" onblur="onCompatBirthBlur('b')">
-          <div class="hint">숫자 8자리만 입력하세요 · 예) 19911121</div>
+          <div class="hint">숫자 8자리만 입력하세요 · 예) 19950515</div>
           <div id="c-b-date-msg" class="field-msg"></div>
         </div>
         <div class="field">
@@ -1085,7 +1085,7 @@ const CTRL_REV = { 토:'목', 수:'토', 화:'수', 금:'화', 목:'금' };
 const BRANCH_CLASH = { 자:'오', 축:'미', 인:'신', 묘:'유', 진:'술', 사:'해', 오:'자', 미:'축', 신:'인', 유:'묘', 술:'진', 해:'사' };
 
 /* =========================================================
-   생년월일 입력 (숫자 8자리 → 1991.11.21)
+   생년월일 입력 (숫자 8자리 → 1995.05.15)
    ========================================================= */
 function birthDigits(v) {
   return String(v == null ? '' : v).replace(/[^0-9]/g, '').slice(0, 8);
@@ -1108,9 +1108,9 @@ function daysInMonth(y, m) {
 
 function birthError(v) {
   const raw = String(v == null ? '' : v).trim();
-  if (!raw) return '생년월일을 먼저 적어 주세요. 숫자 8자리만 넣으면 돼요. 예: 19911121';
+  if (!raw) return '생년월일을 먼저 적어 주세요. 숫자 8자리만 넣으면 돼요. 예: 19950515';
   const s = birthDigits(raw);
-  if (s.length !== 8) return '생년월일은 숫자 8자리로 적어 주세요. 예: 19911121';
+  if (s.length !== 8) return '생년월일은 숫자 8자리로 적어 주세요. 예: 19950515';
   const y = parseInt(s.slice(0, 4), 10), m = parseInt(s.slice(4, 6), 10), d = parseInt(s.slice(6, 8), 10);
   if (y < 1900 || y > 2100) return '연도는 1900년부터 2100년 사이로 적어 주세요.';
   if (m < 1 || m > 12) return '달은 1월부터 12월 사이로 적어 주세요.';
@@ -1118,7 +1118,7 @@ function birthError(v) {
   return '';
 }
 
-/* '19911121' · '1991-11-21' · '1991.11.21' 어느 쪽으로 적어도 같은 날로 읽는다 */
+/* '19950515' · '1995-05-15' · '1995.05.15' 어느 쪽으로 적어도 같은 날로 읽는다 */
 function parseBirth(v) {
   if (birthError(v)) return null;
   const s = birthDigits(v);
