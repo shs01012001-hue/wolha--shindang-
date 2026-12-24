@@ -489,6 +489,15 @@
   .mtable td.ml { width: 34px; text-align: center; color: var(--gold); }
   .mtable tr.mhead td { border-bottom: none; padding-bottom: 2px; }
   .mtable tr.mpay td { padding-top: 0; padding-bottom: 11px; border-bottom: 1px dotted rgba(211,172,95,0.24); }
+  /* 10년 대운 — 카드형 목록 */
+  .daeun-list { display: grid; gap: 8px; margin: 13px 0 4px; }
+  .daeun-item { background: rgba(6,6,10,0.55); border: 1px solid rgba(211,172,95,0.2); border-radius: 4px; padding: 11px 12px 10px; }
+  .daeun-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; margin-bottom: 5px; font-size: 15px; line-height: 1.4; }
+  .daeun-age { color: #fbf3e3; font-weight: 800; }
+  .daeun-ganji { color: var(--gold-lt); font-weight: 800; font-family: Hahmlet, serif; font-size: 16.5px; }
+  .daeun-rel { color: var(--gold); font-weight: 700; }
+  .daeun-item p.para { font-size: 16px; line-height: 1.72; margin-bottom: 7px; }
+  .daeun-item p.para:last-child { margin-bottom: 0; }
   .lbl-good { color: var(--wood); font-weight: 700; }
   .lbl-mid { color: var(--gold); font-weight: 700; }
   .lbl-bad { color: var(--fire); font-weight: 700; }
@@ -3049,8 +3058,10 @@ function renderSajuFull(s) {
   const badTxt = m.bad.length ? [...new Set(m.bad)].join(', ') : '따로 없으니 큰 손실은 없겠어요';
 
   const dRows = d.rows.map(r => {
-    const flag = r.favor === '순풍' ? ' <b class="lbl-good">순풍</b>' : (r.favor === '버팀' ? ' <b class="lbl-bad">버팀</b>' : '');
-    return `<tr><td class="mm">만 ${r.age}세~</td><td class="ml">${r.ganji}</td><td><span class="lbl-mid">${r.rel}</span>${flag} · 만 ${r.age}세 무렵부터 ${r.ganji}의 10년은 ${DAEUN_TEXT[r.rel]}</td></tr>`;
+    const flag = r.favor === '순풍' ? '<b class="lbl-good">순풍</b>' : (r.favor === '버팀' ? '<b class="lbl-bad">버팀</b>' : '');
+    const body = `만 ${r.age}세 무렵부터 ${r.ganji}의 10년은 ${DAEUN_TEXT[r.rel]}`;
+    const paras = groupSentences(splitSentences(body)).map(x => `<p class="para">${x}</p>`).join('');
+    return `<div class="daeun-item"><div class="daeun-head"><b class="daeun-age">만 ${r.age}세~</b><span class="daeun-ganji">${r.ganji}</span><span class="daeun-rel">${r.rel}</span>${flag}</div>${paras}</div>`;
   }).join('');
   const bestD = d.rows.find(r => r.favor === '순풍');
   const warnD = d.rows.find(r => r.favor === '버팀');
@@ -3090,7 +3101,7 @@ function renderSajuFull(s) {
 
     ${readingSec(2, '10년 대운 — 인생의 큰 매듭', [
       `본인 생년의 간지와 성별을 보면 대운은 ${d.forward ? '앞으로 나아가는 순행' : '뒤로 거슬러 가는 역행'}으로 흘러요. 첫 대운은 만 ${d.startAge}세 무렵에 열리니, 인생을 10년 단위로 나눠 보면 아래와 같겠군요.`,
-      { html: `<table class="mtable">${dRows}</table>` },
+      { html: `<div class="daeun-list">${dRows}</div>` },
       bestLine,
       warnLine
     ])}
